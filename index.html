@@ -62,7 +62,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .skip{position:absolute;right:6px;bottom:3px;z-index:7;margin:0;padding:0 10px;font-size:18px}
 .sky{background:linear-gradient(#000,#1a0b33 55%,#3b1a6b)}.dawn{background:linear-gradient(#2a0b4a,#8a3a9a 50%,#ff9a6a)}.sand{background:linear-gradient(#2b1f3a,#4a3a5c)}
 .cam{transform-origin:50% 75%;animation:cz 6.6s ease-out forwards}@keyframes cz{to{transform:scale(1.05)}}
-.cam2{animation:cz2 5s ease-out forwards}@keyframes cz2{from{transform:scale(.8)}to{transform:scale(1.05)}}
+.cam2{display:flex;align-items:center;justify-content:center;padding:36px 0;animation:cz2 5s ease-out forwards}@keyframes cz2{from{transform:scale(.8)}to{transform:scale(1.05)}}
 .st{position:absolute;width:3px;height:3px;background:#fff;animation:blink 2s steps(2) infinite}
 .mn{position:absolute;right:14%;top:14%;width:60px;height:60px;border-radius:50%;background:#f4eaff;box-shadow:0 0 40px #b57bff}
 .sun{position:absolute;left:50%;top:calc(55% - 62px);width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#ffd27a;box-shadow:0 0 60px #ff9a6a}.sun.rise{animation:rise 4s ease-out both}@keyframes rise{from{transform:translateY(70px)}}
@@ -72,8 +72,10 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .wk .px{animation:bob .3s steps(2) 14}
 .ex{position:absolute;left:50%;top:-30px;margin-left:-8px;font-size:34px;line-height:1;color:#ffe08a;text-shadow:2px 2px 0 #000;animation:fi .2s 4.3s both,jump .4s steps(4) 4.3s}
 .jk{position:absolute;transform:translateX(-50%)}
-.np{position:absolute;left:11%;right:11%;top:48px;background:#e9dcc0;color:#2a1f12;border:3px solid #000;padding:8px 12px;transform:rotate(-3deg);box-shadow:6px 6px 0 #0008;text-align:center}
-.np .mh{font-size:18px;border-bottom:2px solid #2a1f12}.np .hd{font-size:30px;line-height:.95;margin:6px 0}.np .sb{font-size:19px;line-height:1}
+.np{position:relative;width:min(80%,620px);background:#e9dcc0;color:#2a1f12;border:3px solid #000;padding:8px 12px;transform:rotate(-2deg);box-shadow:6px 6px 0 #0008;text-align:center}
+.np .mh{font-size:18px;border-bottom:2px solid #2a1f12}
+.np .hd{font-size:clamp(24px,5vw,34px);line-height:1;margin:6px 0}
+.np .nt{flex:1;font-size:clamp(18px,2.4vw,22px);line-height:1.05;text-align:left}
 .np .ln i{display:block;height:5px;background:#7a6a4a66;margin:5px 0}
 .bw{position:absolute;left:50%;bottom:calc(45% - 30px);z-index:2;transform:translateX(-50%)}.bw.in{animation:drift 4s ease-out both}@keyframes drift{from{transform:translateX(-135%)}}
 .bw.sail{transform-origin:50% 100%;animation:sl 5.5s ease-in-out forwards}@keyframes sl{to{left:60%;bottom:calc(45% - 2px);transform:translateX(-50%) scale(.28)}}
@@ -106,7 +108,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 @keyframes cg{from{filter:drop-shadow(0 0 4px #ffe08a)}to{filter:drop-shadow(0 0 24px #fff3b0) brightness(1.35)}}
 #mu.off{position:relative;opacity:.7}#mu.off:after{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:4px solid var(--bad);transform:rotate(-35deg)}
 .app{padding-top:8px}.top{margin-bottom:6px}.box{padding:10px 14px}
-.arena{height:clamp(84px,15dvh,150px);margin-bottom:8px}
+.arena{height:clamp(110px,18dvh,170px);margin-bottom:8px}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.qh .btn{margin:0;padding:2px 12px}
 .qq{font-size:clamp(21px,2.6vw,27px);margin:6px 0 8px}
 .ops{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}@media(max-width:700px){.ops{grid-template-columns:1fr}}
@@ -114,15 +116,79 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .tray{min-height:0;margin:8px 0;gap:6px}.item{font-size:clamp(17px,2vw,20px);padding:4px 10px}
 .bins{grid-template-columns:repeat(7,1fr);gap:6px}@media(max-width:1000px){.bins{grid-template-columns:repeat(4,1fr)}}
 .bin{min-height:70px;padding:3px;gap:3px}.bin-label{font-size:clamp(15px,1.8vw,20px)}
-.rd{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:#0b0618;font-size:clamp(20px,2.4vw,25px);line-height:1.55}
-.rd .qm{color:#e3dcf5}.rd .opt{background:#241545;color:#fff}.rd .opt.ok{background:#0a5c46}.rd .opt.no{background:#6b1f33}.rd a{color:#9fe7ff}
 .rs{background:#150d29;border-left:6px solid #ffe08a;border-radius:6px;margin:12px 0;padding:8px 16px;text-align:left}.rs h3{margin:0 0 4px;color:#ffe08a;font-size:1.15em}.rs ul{margin:0;padding-left:22px}.rs li{margin:6px 0}
 .chest-lid{animation:chestopen 3.6s ease-in-out 1s forwards}.chest-glow{animation:glowopen 2.4s ease-in 3s forwards}
 .tr{opacity:0;transition:opacity 1s;margin:8px 0}.tr.on{opacity:1}.tr.d{display:none}
 .big{font-size:clamp(44px,9vw,76px);color:#ffe08a;text-shadow:3px 3px #000;transform:scale(.4);transition:opacity .4s,transform .6s cubic-bezier(.2,1.6,.4,1)}.big.on{transform:scale(1)}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.sc{background:#150d29;border-top:6px solid;border-radius:6px;padding:8px 12px}.sc h3{margin:0 0 4px;font-size:1.15em}.sc p{margin:3px 0;font-size:.92em}.sc b{color:#ffe08a;font-weight:600}
+
+/* ---- âm lượng 5 nấc ---- */
+.top{position:relative}
+.vp{position:absolute;right:0;top:100%;margin-top:6px;z-index:40;background:var(--p);border:4px solid #7c3aed;box-shadow:0 4px 0 #000;padding:8px 12px;width:min(320px,94vw)}
+.vp[hidden]{display:none}
+.vr{display:flex;align-items:flex-end;gap:10px;margin:8px 0}
+.vr .mb{margin:0;padding:0 8px;font-size:22px;align-self:center}
+.vc{flex:1}.vl{font-size:20px;color:var(--mut);margin-bottom:4px}
+.vk{display:flex;gap:5px;align-items:flex-end;height:38px}
+.vk button{flex:1;min-width:0;border:3px solid #000;background:#2d1a52;padding:0}
+.vk button.on{background:var(--gold)}
+/* ---- thanh thời gian ---- */
+.tmw{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.tm{flex:1;height:12px;border:3px solid #000;background:#000}
+.tm i{display:block;height:100%;width:100%;background:var(--ok)}
+.tm i.w{background:#ffd166}.tm i.d{background:var(--bad)}
+#ts{min-width:56px;text-align:right;color:var(--mut)}
+/* ---- hoạt cảnh sau mỗi ải ---- */
+.dusk{background:linear-gradient(#05020f,#1b0b33 55%,#3a1450)}
+.scn{position:absolute;inset:0;overflow:hidden}
+.sb{position:absolute;bottom:calc(45% - 30px);z-index:3;transform:translateX(-50%);transition:left .9s ease-out}
+.sm{position:absolute;right:14%;bottom:calc(45% - 6px);z-index:2;transform-origin:50% 100%;transition:right .45s ease-in,transform .6s}
+.smi{animation:bob2 .9s steps(2) infinite}@keyframes bob2{50%{transform:translateY(-8px)}}
+.sm.die{animation:mdie .9s steps(9) forwards}
+@keyframes mdie{0%{filter:brightness(3)}20%{transform:translateX(-8px)}40%{transform:translateX(8px);filter:brightness(2)}100%{transform:scale(.1) rotate(540deg);opacity:0}}
+.sm.mad .smi{filter:drop-shadow(0 0 10px #ef476f)}
+.db{position:absolute;width:10px;height:10px;z-index:4;animation:dbf .9s ease-out forwards}
+@keyframes dbf{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
+.fl{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:#fff}
+.fl.red{background:#ef476f}
+.fl.on{animation:fla .5s steps(4) both}@keyframes fla{from{opacity:.9}to{opacity:0}}
+.scap{position:absolute;left:6%;right:6%;bottom:44px;z-index:7;text-align:center;font-size:clamp(22px,3vw,30px);color:#fff;text-shadow:2px 2px 0 #000;background:#000a;padding:4px 10px}
+.scap.w{color:#ffe08a}.scap.l{color:#ff9aae}
+.mp{position:absolute;left:50%;top:18%;margin-left:-30px;z-index:5;font-size:56px;line-height:1;opacity:0}
+.mp.on{animation:mpd 1.2s ease-out both}@keyframes mpd{from{opacity:0;transform:translateY(-90px) scale(.5)}to{opacity:1;transform:none}}
+.dk{position:absolute;inset:0;z-index:5;background:#000;opacity:0;transition:opacity 1.2s;pointer-events:none}.dk.on{opacity:.5}
+.lau{position:absolute;right:12%;top:20%;z-index:8;font-size:36px;color:#ffe08a;text-shadow:3px 3px 0 #000;opacity:0}
+.lau.on{opacity:1;animation:shake .3s steps(3) infinite}
+
+h3{font-weight:400}.sc b{font-weight:400}a{color:var(--cy)}
+.vh{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:24px}.vx{margin:0;padding:0 10px}
+.dc{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-50%)}
+@keyframes swR{from{left:-12%}to{left:112%}}@keyframes swL{from{left:112%}to{left:-12%}}
+.gd{position:absolute;z-index:2;pointer-events:none;transform:translate(0,-50%)}.gd.l{transform:translate(-100%,-50%)}
+.gd .gi{animation:bob2 .9s steps(2) infinite}
+.gd.dead .gi{animation:none;transform:rotate(90deg);filter:grayscale(1) brightness(.65);opacity:.85}
+.gd.dead:after{content:"✕";position:absolute;left:50%;top:-18px;transform:translateX(-50%);color:var(--bad);font-size:22px;text-shadow:2px 2px 0 #000}
+
+*{font-family:VT323,ui-monospace,Menlo,monospace!important;font-synthesis:none}b,strong,h3{font-weight:400!important}
+.np .rw{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.np .nt{flex:1 1 180px;text-align:center}.np .hd,.np .mh{text-align:center}.cam2{box-sizing:border-box}
+.sea .nd{pointer-events:none}.hero.live{transition:none}.dc.ob,.dc.wp{line-height:1}.dc.wp{animation:spin 2s linear infinite}
+.tz{position:absolute;transform:translate(-50%,-50%);font-size:26px;z-index:2;pointer-events:none;animation:bob2 .9s steps(2) infinite}
+.bl{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:#4cc9f0;border:2px solid #000;z-index:4;pointer-events:none}.bl.p{background:#4cc9f0}
+.gd.stun .gi{filter:grayscale(1);opacity:.5;animation:none}.gd.vul .gi{filter:drop-shadow(0 0 8px #ffd166)}
+.vpad{display:none;justify-content:space-between;align-items:center;margin-top:8px}@media(pointer:coarse),(max-width:900px){.vpad{display:flex}}
+.dp{display:grid;grid-template:repeat(3,46px)/repeat(3,56px);gap:4px}.dp button,.fb{touch-action:none;user-select:none;background:var(--p2);border:4px solid #000;font-size:26px}.fb{width:96px;height:80px;background:var(--gold)}
+.lens{margin-left:6px;cursor:pointer;background:#0006;padding:0 4px;border:2px solid #000}.stp{font-size:17px;color:#ffe08a;border-top:2px dashed #fff5;margin-top:3px}.item.placed .lens,.item.placed .stp{display:none}
+.ov{position:absolute;inset:4px;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#000b;padding:8px}
+.sw .vpad{position:absolute;left:4px;right:4px;bottom:6px;margin:0;pointer-events:none;z-index:4}.sw .vpad>*{pointer-events:auto}
+.sw .dp{grid-template:repeat(3,40px)/repeat(3,48px);gap:3px;opacity:.7}.sw .fb{width:70px;height:60px;font-size:22px;opacity:.7}.sw .fb.sm{width:52px;height:44px;background:var(--p2)}
+@media(max-height:500px){.sw .dp{grid-template:repeat(3,32px)/repeat(3,40px)}.sw .fb{height:48px;width:60px}.sw .fb.sm{height:36px;width:44px}}
+#sl,#sl *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sw .dp{grid-template:repeat(3,36px)/repeat(3,40px);gap:2px}.sw .vpad button{background:#0000;border:2px solid #ffffff59;color:#ffffffb0;box-shadow:none;border-radius:50%;font-size:18px;padding:0}.sw .vpad button:active{background:#ffffff38}
+.sw .rg{display:grid;grid-template:40px 56px/44px 44px;gap:6px}.sw .rg .fb{width:auto;height:auto;font-size:15px;opacity:1}.sw .rg .fb.f{grid-column:1/3}
+@media(max-height:500px){.sw .dp{grid-template:repeat(3,30px)/repeat(3,34px)}.sw .rg{grid-template:34px 46px/38px 38px}}
+.cf{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center}.cf>div{background:var(--p);border:4px solid #7c3aed;padding:16px;max-width:90vw;text-align:center}
 </style></head><body><div class="app">
-<div class="top"><div class="brand">PLASTIC QUEST</div><div><span id="pg"></span> <button class="btn ghost" title="Nhạc nền" aria-label="Nhạc nền" id="mu" style="margin:0 0 0 8px;padding:0 10px" onclick="mus()"></button><button class="btn ghost" title="Hiệu ứng âm thanh" aria-label="Hiệu ứng âm thanh" id="mt" style="margin:0 0 0 8px;padding:0 10px" onclick="mut()"></button></div></div>
+<div class="top"><div class="brand">PLASTIC QUEST</div><div><span id="pg"></span> <button class="btn ghost" title="Âm thanh" aria-label="Âm thanh" id="sv" style="margin:0 0 0 8px;padding:0 10px" onclick="vpan(event)">🔊</button></div><div class="vp" id="vp" hidden onclick="event.stopPropagation()"></div></div>
 <div id="v"></div></div>
 <script>
 const Q=[
@@ -135,34 +201,34 @@ const Q=[
 ["Nhóm sản phẩm nào làm từ PET?","Chai nước suối, chai nước ngọt, chai nước ép, sợi polyester","Ống nước, khung cửa, sàn nhựa","Hộp xốp, ly xốp, đĩa CD","Túi ni-lông, màng bọc, màng phủ nông nghiệp"],
 ["Chai PET dùng một lần bị trầy xước hoặc biến dạng thì nên làm gì?","Bỏ đi, không dùng tiếp","Đun nóng để khử khuẩn","Dùng đựng nước nóng","Phơi nắng cho sạch"],
 ["Điều nào cần tránh với chai PET dùng một lần?","Đựng nước nóng, để dưới nắng gắt","Đựng nước mát","Đậy kín nắp","Để nơi râm mát"],
-["Nhận định nào đúng về tái chế PET?","Phổ biến và hiệu quả nhất, tạo ra sợi polyester, chai, bao bì mới","Rất khó tái chế vì cồng kềnh","Chỉ tái chế được thành ống nước","Không thể tái chế"]],
+["Nhận định nào đúng về tái chế PET?","Có thể tái chế ở một số hệ thống thành sợi polyester, chai, bao bì mới; cần kiểm tra quy định thu gom địa phương","Rất khó tái chế vì cồng kềnh","Chỉ tái chế được thành ống nước","Không thể tái chế"]],
 [["HDPE có mã số nhận diện là mấy?","2","1","4","6"],
 ["HDPE là viết tắt của cụm từ nào?","High-density polyethylene","Low-density polyethylene","Polyethylene terephthalate","Polypropylene"],
-["Cấu trúc mạch của HDPE có đặc điểm gì?","Mạch thẳng, ít phân nhánh","Mạch phân nhánh nhiều","Có vòng benzen","Chứa nguyên tử clo"],
+["Cấu trúc mạch của HDPE có đặc điểm gì?","Chủ yếu mạch thẳng, rất ít phân nhánh","Mạch phân nhánh nhiều","Có vòng benzen","Chứa nguyên tử clo"],
 ["Khối lượng riêng của HDPE khoảng bao nhiêu?","0,94–0,97 g/cm³","0,91–0,94 g/cm³","0,90 g/cm³","1 g/cm³"],
 ["Bộ tính chất nào đúng với HDPE?","Cứng, dai, thường đục màu, chịu va đập và hóa chất tốt","Mềm, dẻo, trong mờ","Trong suốt, giòn","Xốp và cách nhiệt tốt"],
 ["Nhiệt độ nóng chảy của HDPE khoảng bao nhiêu?","130 °C","250–260 °C","105–115 °C","160–170 °C"],
 ["Nhóm sản phẩm nào làm từ HDPE?","Chai sữa, chai dầu gội, chai nước giặt, can","Chai nước ngọt, sợi polyester","Túi ni-lông, màng bọc","Hộp xốp, ly xốp"],
 ["Khi dùng đồ HDPE, điều nào đúng?","Không dùng lại chai hóa chất để đựng đồ ăn uống","Có thể dùng chai nước giặt cũ đựng nước uống","Nên đốt khi bỏ đi","Phải để dưới nắng gắt"],
-["Khả năng thu gom và tái chế HDPE như thế nào?","Dễ thu gom và tái chế","Rất khó tái chế","Không có điểm thu gom","Chỉ tái chế khi ở dạng xốp"],
+["Khả năng thu gom và tái chế HDPE như thế nào?","Có thể tái chế ở một số hệ thống; cần kiểm tra quy định thu gom địa phương","Rất khó tái chế","Không có điểm thu gom","Chỉ tái chế khi ở dạng xốp"],
 ["Sản phẩm nào có thể được tái chế từ HDPE?","Ống, thùng, chai, gỗ nhựa","Sợi polyester","Màng bọc mỏng","Hộp xốp"]],
 [["PVC có mã số nhận diện là mấy?","3","1","5","7"],
 ["Nguyên tố nào đặc trưng trong thành phần PVC?","Clo","Flo","Lưu huỳnh","Nitơ"],
 ["Đơn vị lặp lại nào là của PVC?","–[CH₂–CHCl]ₙ–","–[CH₂–CH₂]ₙ–","–[CH₂–CH(CH₃)]ₙ–","–[CH₂–CH(C₆H₅)]ₙ–"],
 ["PVC trở nên mềm nhờ điều gì?","Thêm chất hóa dẻo","Làm lạnh","Bỏ nguyên tố clo","Tăng khối lượng riêng"],
-["Bộ tính chất nào đúng với PVC?","Bền thời tiết, khó cháy","Dễ cháy, rất giòn","Trong suốt, chống thấm khí","Xốp, cách nhiệt"],
+["Bộ tính chất nào đúng với PVC?","Bền thời tiết, khó cháy, cách điện","Dễ cháy, rất giòn","Trong suốt, chống thấm khí","Xốp, cách nhiệt"],
 ["Nhóm sản phẩm nào làm từ PVC?","Ống nước, khung cửa, vỏ dây cáp điện, sàn nhựa","Chai nước ngọt, khay thực phẩm","Hộp xốp, khay trứng","Túi ni-lông, màng bọc"],
-["Vì sao không được đốt PVC?","Sinh khí HCl và dioxin","Tạo ra nước sạch","Biến PVC thành PET","Không cháy được"],
+["Vì sao không được đốt PVC?","Sinh khí HCl và khói độc","Tạo ra nước sạch","Biến PVC thành PET","Không cháy được"],
 ["Lưu ý nào đúng với PVC mềm?","Chứa chất hóa dẻo, không bọc hay đựng thực phẩm nóng nếu nhãn không cho phép","An toàn để đựng mọi thức ăn nóng","Có thể cho vào lò vi sóng","Dùng làm chai đựng sữa"],
 ["Khả năng tái chế của PVC như thế nào?","Khó tái chế, ít điểm thu gom","Dễ nhất trong các loại nhựa","Thu gom ở mọi nơi","Tự phân hủy ngoài tự nhiên"],
 ["Nếu PVC lẫn vào PET khi tái chế thì điều gì xảy ra?","Làm hỏng cả mẻ tái chế","Tăng chất lượng sợi","Không ảnh hưởng gì","Biến thành nhựa số 7"]],
 [["LDPE có mã số nhận diện là mấy?","4","2","3","6"],
-["Điểm khác về cấu trúc của LDPE so với HDPE là gì?","Mạch phân nhánh nhiều","Mạch thẳng, ít phân nhánh","Có vòng benzen","Có chứa clo"],
+["Điểm khác về cấu trúc của LDPE so với HDPE là gì?","Mạch phân nhánh nhiều","Chủ yếu mạch thẳng, rất ít phân nhánh","Có vòng benzen","Có chứa clo"],
 ["Khối lượng riêng của LDPE khoảng bao nhiêu?","0,91–0,94 g/cm³","0,94–0,97 g/cm³","0,90 g/cm³","Lớn hơn 1 g/cm³"],
 ["Bộ tính chất nào đúng với LDPE?","Mềm, dẻo, trong mờ, chống ẩm tốt","Cứng, giòn","Rất cứng, đục, chịu va đập","Trong suốt, chống thấm khí"],
 ["Nhiệt độ nóng chảy của LDPE khoảng bao nhiêu?","105–115 °C","250–260 °C","130 °C","160–170 °C"],
 ["Nhóm sản phẩm nào làm từ LDPE?","Túi ni-lông, màng bọc, chai bóp, màng phủ nông nghiệp","Ống nước, khung cửa","Chai nước suối, sợi polyester","Hộp xốp, ly xốp"],
-["Vì sao không dùng LDPE cho đồ nóng hoặc lò vi sóng?","Chịu nhiệt thấp","Chống ẩm kém","Chứa clo","Quá cứng"],
+["Màng bọc LDPE chỉ được dùng trong lò vi sóng khi nào?","Khi nhãn ghi rõ là phù hợp","Khi màng còn mới","Khi màng trong suốt","Khi có mã số 4 là đủ"],
 ["Với túi ni-lông, hành động nào đúng?","Không xả ra sông, biển","Xả xuống kênh cho trôi đi","Đốt ngoài trời","Chôn cùng rác hữu cơ"],
 ["Vì sao màng mỏng LDPE khó tái chế?","Dễ vướng máy","Quá nặng","Chứa quá nhiều clo","Không thể nóng chảy"],
 ["LDPE cần điều kiện gì khi đưa đi tái chế?","Sạch, khô và đưa đến điểm thu gom riêng","Còn dính thức ăn","Trộn chung với mọi loại nhựa","Để ướt cho nặng"]],
@@ -170,7 +236,7 @@ const Q=[
 ["PP thuộc họ polymer nào?","Polyolefin","Polyester","Polycarbonate","Polyamide"],
 ["Nhóm nguyên tử nào làm PP khác với PE?","Nhánh methyl (–CH₃)","Vòng benzen","Nguyên tử clo","Nhóm carbonate"],
 ["Khối lượng riêng của PP khoảng bao nhiêu?","0,90 g/cm³","0,94–0,97 g/cm³","0,91–0,94 g/cm³","Lớn hơn 1 g/cm³"],
-["PP chịu nhiệt đến khoảng bao nhiêu?","160–170 °C","105–115 °C","130 °C","250–260 °C"],
+["Nhiệt độ nóng chảy của PP khoảng bao nhiêu?","160–170 °C","105–115 °C","130 °C","250–260 °C"],
 ["Bộ tính chất nào đúng với PP?","Nhẹ, cứng, bền hóa chất","Mềm, dẻo, trong mờ","Cứng, giòn, dạng xốp","Chứa clo, khó cháy"],
 ["Nhóm sản phẩm nào làm từ PP?","Hộp đựng thức ăn, nắp chai, ống hút, bao dệt","Ống nước, sàn nhựa","Chai nước ngọt, sợi polyester","Hộp xốp, đĩa CD"],
 ["Khi nào được cho hộp PP vào lò vi sóng?","Khi nhãn ghi an toàn lò vi sóng","Luôn luôn được","Chỉ khi hộp đã cũ","Khi hộp bị nứt"],
@@ -183,7 +249,7 @@ const Q=[
 ["Vì sao EPS cách nhiệt tốt?","Phần lớn thể tích chứa khí","Chứa nhiều clo","Làm từ kim loại","Có mạch phân nhánh nhiều"],
 ["Nhóm sản phẩm nào làm từ PS?","Hộp xốp, ly xốp, khay xốp đựng thực phẩm, dao muỗng nhựa","Chai sữa, can nhựa","Ống nước, sàn nhựa","Túi ni-lông, màng bọc"],
 ["Điều nào cần tránh với đồ PS?","Đựng đồ nóng, nhiều dầu mỡ hoặc cho vào lò vi sóng","Đựng đồ nguội","Dùng để cách nhiệt","Đậy kín nắp"],
-["IARC xếp styrene vào nhóm 2A nghĩa là gì?","Có thể gây ung thư cho người","Chắc chắn không gây hại","Không có dữ liệu nào","An toàn khi đốt"],
+["Styrene được IARC xếp nhóm 2A cho biết điều gì?","Đây là phân loại nguy cơ của chất styrene, không có nghĩa mọi lần dùng hộp PS đều gây ung thư","Mọi hộp xốp PS chắc chắn gây ung thư","Styrene hoàn toàn không gây hại","Hộp PS an toàn khi đốt"],
 ["Vì sao PS rất khó tái chế?","Nhẹ, cồng kềnh, dễ bẩn","Quá nặng","Tan trong nước","Chứa nhiều clo"],
 ["Tình hình thu gom PS ở nhiều nơi ra sao?","Nhiều nơi không thu gom","Thu gom ở mọi nơi","Luôn thu gom miễn phí","Thu gom nhiều hơn cả PET"]],
 [["Nhóm OTHER mang mã số nào?","7","3","5","6"],
@@ -219,7 +285,7 @@ const Q2=[
 ["So với LDPE, nhiệt độ nóng chảy của PET như thế nào?","Cao hơn (250–260 °C so với 105–115 °C)","Thấp hơn","Bằng nhau","PET không nóng chảy"]],
 [["Chữ HD trong HDPE có nghĩa là gì?","High-density: mật độ cao","Heat-defended: chống nhiệt","Hard-durable: cứng bền","Hydrogen-dense: giàu hydro"],
 ["Theo tiêu chuẩn ISO 1043-1, HDPE còn được ghi là gì?","PE-HD","PE-LD","PETE","EPS"],
-["Vì sao HDPE có khối lượng riêng cao hơn LDPE?","Mạch thẳng, ít phân nhánh nên xếp chặt hơn","Chứa nhiều clo hơn","Có vòng benzen trong mạch","Được thêm chất hóa dẻo"],
+["Vì sao HDPE có khối lượng riêng cao hơn LDPE?","Chủ yếu mạch thẳng, rất ít phân nhánh nên xếp chặt hơn","Chứa nhiều clo hơn","Có vòng benzen trong mạch","Được thêm chất hóa dẻo"],
 ["Đơn vị lặp lại của HDPE là gì?","–[CH₂–CH₂]ₙ–","–[CH₂–CHCl]ₙ–","–[CH₂–CH(CH₃)]ₙ–","–[CH₂–CH(C₆H₅)]ₙ–"],
 ["Chai sữa, chai dầu gội làm từ HDPE nhờ tính chất nào?","Cứng, dai, chịu va đập và hóa chất tốt","Rất mềm, trong suốt","Xốp, cách nhiệt","Dễ cháy, sinh khí độc"],
 ["So với LDPE, HDPE nóng chảy ở nhiệt độ nào?","Cao hơn (khoảng 130 °C so với 105–115 °C)","Thấp hơn","Bằng nhau","Thấp hơn 50 °C"],
@@ -230,9 +296,9 @@ const Q2=[
 [["Tên đầy đủ của PVC là gì?","Polyvinyl chloride","Polyvinyl carbonate","Polyethylene chloride","Polypropylene chloride"],
 ["Clo chiếm khoảng bao nhiêu phần trăm khối lượng PVC?","Khoảng 57%","Khoảng 10%","Khoảng 25%","Gần 90%"],
 ["PVC mềm khác PVC cứng (uPVC) ở điểm nào?","PVC mềm được thêm chất hóa dẻo","PVC mềm không có clo","PVC cứng có vòng benzen","PVC cứng làm từ PET"],
-["Khi bị đốt, PVC sinh ra chất nguy hiểm nào?","Khí HCl và dioxin","Chỉ hơi nước","Khí oxy","Không sinh chất nào"],
+["Khi bị đốt, PVC sinh ra chất nguy hiểm nào?","Khí HCl và khói độc","Chỉ hơi nước","Khí oxy","Không sinh chất nào"],
 ["Sản phẩm nào sau đây làm từ PVC?","Sàn nhựa, thẻ nhựa","Chai sữa","Hộp xốp","Ống hút"],
-["Tính chất nào giúp PVC phù hợp làm khung cửa, vỏ dây cáp điện?","Bền thời tiết, khó cháy","Rất mềm và nhẹ","Dạng xốp cách nhiệt","Tan trong nước"],
+["Tính chất nào giúp PVC phù hợp làm khung cửa, vỏ dây cáp điện?","Bền thời tiết, khó cháy, cách điện","Rất mềm và nhẹ","Dạng xốp cách nhiệt","Tan trong nước"],
 ["Ngoài PVC, nhựa mã số 3 còn được ghi bằng chữ cái nào?","V","E","S","O"],
 ["Lưu ý nào đúng với PVC mềm có chất hóa dẻo?","Không bọc hay đựng thực phẩm nóng nếu nhãn không cho phép","Rất tốt để bọc thức ăn nóng","Có thể dùng trong lò vi sóng","Không có lưu ý nào"],
 ["Cách xử lý nào là sai với đồ PVC bỏ đi?","Đốt ngoài trời","Đưa đến điểm thu gom phù hợp","Tách riêng khỏi PET","Giữ khô và tách riêng"],
@@ -244,13 +310,13 @@ const Q2=[
 ["Sản phẩm nào sau đây thường làm từ LDPE?","Màng phủ nông nghiệp, chai bóp","Ống nước cứng","Hộp xốp","Bình nước PC"],
 ["Tính chất nào của LDPE hợp với việc làm túi bọc chống ẩm?","Chống ẩm tốt","Chịu nhiệt trên 200 °C","Cách nhiệt nhờ dạng xốp","Cứng, giòn"],
 ["So với PP, nhiệt độ nóng chảy của LDPE như thế nào?","Thấp hơn (105–115 °C so với 160–170 °C)","Cao hơn","Bằng nhau","Không xác định được"],
-["LDPE có phù hợp để đựng đồ nóng hoặc cho vào lò vi sóng không?","Không, vì chịu nhiệt thấp","Có, luôn luôn","Có, nếu túi rất mỏng","Chỉ khi túi trong suốt"],
+["Có thể kết luận LDPE dùng được trong lò vi sóng chỉ dựa vào mã số 4 không?","Không, phải xem hướng dẫn trên sản phẩm","Có, luôn luôn","Có, nếu túi rất mỏng","Chỉ khi túi trong suốt"],
 ["Cách chuẩn bị nào đúng khi đưa màng LDPE đi tái chế?","Làm sạch, để khô rồi đưa đến điểm thu gom riêng","Để nguyên thức ăn dính","Trộn với mọi loại nhựa","Làm ướt cho nặng"],
 ["Mã số 4 trong tam giác mũi tên là loại nhựa nào?","LDPE","HDPE","PVC","PP"]],
 [["Tên đầy đủ của PP là gì?","Polypropylene","Polyphenol","Polypropanol","Polyphosphate"],
 ["Đơn vị lặp lại của PP là gì?","–[CH₂–CH(CH₃)]ₙ–","–[CH₂–CH₂]ₙ–","–[CH₂–CHCl]ₙ–","–[CH₂–CH(C₆H₅)]ₙ–"],
 ["PP nhẹ hơn hay nặng hơn nước (1 g/cm³)?","Nhẹ hơn, khoảng 0,90 g/cm³","Nặng hơn nước","Bằng nước","Nặng gấp đôi nước"],
-["Vì sao hộp PP thường chịu được nước nóng?","Chịu nhiệt đến khoảng 160–170 °C","Nóng chảy ở khoảng 105 °C","Chứa nhiều clo","Ở dạng xốp"],
+["Con số 160–170 °C của PP cho biết điều gì?","Nhiệt độ nóng chảy, không phải giới hạn dùng an toàn trong lò vi sóng","Mọi hộp PP đều dùng được trong lò vi sóng","Nhiệt độ PP bắt đầu tự phân hủy","Nhiệt độ PP trở nên xốp"],
 ["Tính chất nào của PP phù hợp để làm đồ gia dụng?","Nhẹ, cứng, bền hóa chất","Mềm, dẻo, trong mờ","Cứng, giòn, dạng xốp","Chứa clo, khó cháy"],
 ["Sản phẩm nào sau đây làm từ PP?","Ống hút, bao dệt","Chai nước suối","Ống nước cứng","Ly xốp"],
 ["Hộp PP không có nhãn an toàn lò vi sóng thì nên làm gì khi hâm thức ăn?","Chuyển thức ăn sang đồ chứa có nhãn an toàn lò vi sóng","Cứ hâm vì PP chịu nhiệt","Đậy thật kín và hâm lâu hơn","Đặt lên bếp lửa"],
@@ -295,141 +361,385 @@ trash:["...g.rr.....","..ggnrrnn...",".ggnnrrnng..","ggnnnggnnng.","gnnnnnnnnngg
 boat:["......w.......","......ww......",".....www......",".....wwww.....","....wwwww.....","......y.......","yyyyyyyyyyyyyy",".yyyyyyyyyyyy.","..yyyyyyyyyy.."],
 bag:[".....kk.....","....kkkk....","...kkkkkk...","..kkkkkkkk..",".kkwekkwekk.","kkkkkkkkkkkk","kkkeeeeeekkk","kkkkkkkkkkkk","kkkkkkkkkkkk",".kkkkkkkkkk.","..kkkkkkkk.."]};
 SP.heart=['.r.r.','rrrrr','rrrrr','.rrr.','..r..'];const hearts=n=>`<span style="display:flex;gap:4px">${[0,1,2].map(i=>spr(SP.heart,4,i<n?{}:{r:'#4a4f57'})).join('')}</span>`;
+Object.assign(P,{c:'#4cc9f0',u:'#1b5e8c',m:'#f4f4f8',j:'#aeb6c2',o:'#ff9f1c',a:'#ffd166',t:'#06b28a',q:'#ff6bd6'});
+SP.isl=["...kk....kk...","..kkkk..kkkk..",".kk..kkkk..kk.","......yy......","......yy......","....aayyaa....","..aaaaaaaaaa..",".aaaaaaaaaaaa.","dddddddddddddd",".mmmmmmmmmmmm."];
+SP.shark=["......n.........",".....nn.........","n....nnn........","nn.ggggggggg....",".nggggggggggggg.","..ggggggggggegg.","...jjjjjjjjjjjj.","....jjjjjjjj...."];
+/* Mỗi ải một quái vật: chai nước (PET), can sữa (HDPE), ống nước (PVC), túi ni-lông (LDPE), hộp thức ăn (PP), ly xốp (PS), đĩa CD (OTHER) */
+const MS=[["....oo....", "....oo....", "...cccc...", "..cccccc..", ".cccccccc.", ".cwecwecc.", ".cccccccc.", ".ceeeeeec.", ".cmmmmmmc.", ".cmmmmmmc.", ".cccccccc.", ".cccccccc.", "..jjjjjj.."], ["..rrrr......", "..mmmm......", ".mmmmmmmmjjj", ".mmmmmmmm..j", ".mwemwemm..j", ".mmmmmmmmjjj", ".meeeeeem...", ".mmmmmmmm...", ".mccccccm...", ".mccccccm...", ".mmmmmmmm...", ".mmmmmmmm...", ".jjjjjjjj..."], [".jjjjjjjjjj.", ".jnnnnnnnnj.", ".jnnnnnnnnj.", ".jjjjjjjjjj.", "..gggggggg..", "..gwegwegg..", "..gggggggg..", "..geeeeeeg..", "..grrrrrrg..", "..gggggggg..", ".jjjjjjjjjj.", ".jjjjjjjjjj."], ["..jjj..jjj..", "..j.j..j.j..", "..j.jjjj.j..", "..mmmmmmmm..", ".mmmmmmmmmm.", ".mmwemmwemm.", ".mmmmmmmmmm.", ".mmeeeeeemm.", "mmmmmmmmmmmm", "mmmmmmmmmmmm", "mmjmmmmmmjmm", "mmmmjmmjmmmm", "mjmmjmmjmmjm"], ["..bbbbbbbb..", ".bbbbbbbbbb.", "bbbbbbbbbbbb", "bbwebbbbwebb", "bbbbbbbbbbbb", "bbeweweweebb", "abbbbbbbbbba", "mmmmmmmmmmmm", "mmmmmmmmmmmm", ".mmmmmmmmmm.", "..mmmmmmmm.."], ["oooooooooooo", ".mmmmmmmmmm.", ".mwemmmmwem.", ".mmmmmmmmmm.", "..mmeeeemm..", "..mmmmmmmm..", "..mooooomm..", "..mmmmmmmm..", "...mmmmmm...", "...mmmmmm...", "...jjjjjj..."], ["....jjjj....", "..jjttttjj..", ".jjwettwejj.", ".jcccttaaaj.", "jcccc..aaaaj", "jccc....aaaj", "jbbb....oooj", "jbbbb..ooooj", ".jbbbqqoooj.", ".jjbqqqqojj.", "..jjqqqqjj..", "....jjjj...."]];
+const MN=['Quái vật Chai Nước','Quái vật Can Sữa','Quái vật Ống Nước','Quái vật Túi Ni-lông','Quái vật Hộp Thức Ăn','Quái vật Ly Xốp','Quái vật Đĩa CD','Boss nhỏ','Boss cuối'];
 const spr=(m,sc,o={})=>{let c=document.createElement('canvas');c.width=m[0].length;c.height=m.length;let x=c.getContext('2d');m.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!='.'){x.fillStyle=o[ch]||P[ch];x.fillRect(i,j,1,1)}}));return `<img class="px" src="${c.toDataURL()}" style="width:${c.width*sc}px">`};
+const mon=(i,sc)=>i<7?spr(MS[i],sc):i==7?spr(SP.bag,sc):spr(SP.bag,sc,{k:'#8b2e4a'});
+const msc=()=>{let h=Math.min(170,Math.max(110,innerHeight*.18));return Math.max(3,Math.min(6,Math.floor((h-58)/13)))};
 const buried=(sc,op)=>`<div style="position:relative">${spr(SP.chest,sc)}<div style="position:absolute;left:0;bottom:0;opacity:${op}">${spr(SP.trash,sc)}</div></div>`;
-let AC,mg,muted=localStorage.pq_m==='1',mOn=localStorage.pq_mu!=='0',mode='sea',nt=0,bt=0,tm,nb;
+let AC,mg,sg,mst,au,scB,mode='sea',nt=0,bt=0,tm,nb;
+const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,x)=>{try{localStorage.setItem(k,x)}catch(e){}};
+let MV=lsg('pq_mv6')!=null?+lsg('pq_mv6'):3,SV=lsg('pq_sv6')!=null?+lsg('pq_sv6'):3,LM=MV||3,LS=SV||3;
+const LV=[0,.2,.4,.6,.8,1];
+function ctx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;AC=new C();mst=AC.createDynamicsCompressor();mst.threshold.value=-12;mst.knee.value=18;mst.ratio.value=8;mst.attack.value=.004;mst.release.value=.2;mst.connect(AC.destination);mg=AC.createGain();sg=AC.createGain();mg.connect(mst);sg.connect(mst);mg.gain.value=LV[MV]*5.5;sg.gain.value=LV[SV]**1.5*4}return AC}
+function applyVol(){if(!AC)return;let t=AC.currentTime;mg.gain.setTargetAtTime(LV[MV]*5.5,t,.02);sg.gain.setTargetAtTime(LV[SV]**1.5*4,t,.02)}
+function silentUrl(){let n=4000,b=new ArrayBuffer(44+n*2),d=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,16000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+/* Mở khoá âm thanh trên điện thoại: iPhone bắt Web Audio theo công tắc im lặng nên phải kích hoạt phiên âm thanh "playback" */
+function unlock(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{ctx();if(AC.state!=='running')AC.resume();if(!unlock.k){unlock.k=1;let s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0)}}catch(e){}
+ try{if(!au){au=new Audio(silentUrl());au.loop=true;au.setAttribute('playsinline','');au.preload='auto'}if(au.paused){let p=au.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+ mStart()}
 
-const S={click:[[700,.05]],ok:[[523,.08],[784,.12]],bad:[[200,.15],[140,.2]],win:[[523,.1],[659,.1],[784,.1],[1047,.3]],step:[[260,.04]],hit:[[130,.08],[80,.12]]};
-function sfx(k){if(muted)return;try{if(!AC)AC=new AudioContext();let t=AC.currentTime;S[k].forEach(([f,d])=>{let o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
-const CH={sea:[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9]],win:[[261.6,329.6,392],[392,493.9,587.3],[220,261.6,329.6],[349.2,440,523.3]]};
-function tone(f,t,d,ty,v){let o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)}
-function swell(t,d){if(!nb){nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);let a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}let s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nb;f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+d*.45);g.gain.linearRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(mg);s.start(t);s.stop(t+Math.min(d,2))}
-function sched(){if(!mOn||!AC||hold)return;let w=mode=='win',sp=w?.2:.42;while(nt<AC.currentTime+.4){let c=CH[mode][Math.floor(bt/8)%4],k=bt%8;
- if(k==0){tone(c[0]/2,nt,sp*8,'sine',.09);c.forEach(f=>tone(f,nt,sp*8,'triangle',.022));if(!w)swell(nt,sp*8)}
- tone(c[[0,1,2,1,2,1,2,1][k]]*(w?2:1),nt,sp*1.6,w?'square':'triangle',w?.03:.05);if(w&&k%2==0)tone(c[2]*4,nt,sp,'triangle',.03);
+const S={click:[[700,.05]],ok:[[523,.08],[784,.12]],bad:[[260,.12],[190,.2]],win:[[523,.1],[659,.1],[784,.1],[1047,.3]],step:[[260,.04]],hit:[[300,.05],[170,.1]]};
+const TY={bad:'sawtooth',shark:'sawtooth',bump:'triangle',chest:'triangle',ok:'triangle',whirl:'sine',sonar:'sine',alert:'square'},NZ={bump:.14,hit:.12,shark:.12,bad:.09};
+function sfx(k){if(!SV||!S[k])return;try{ctx();if(AC.state!=='running')AC.resume();let t=AC.currentTime;
+ if(NZ[k]){if(!nb){nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);let a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}let s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nb;f.type='lowpass';f.frequency.value=k=='bump'?500:1500;g.gain.setValueAtTime(NZ[k],t);g.gain.exponentialRampToValueAtTime(.001,t+.2);s.connect(f);f.connect(g);g.connect(sg);s.start(t);s.stop(t+.22)}
+ S[k].forEach(([f,d])=>{let o=AC.createOscillator(),g=AC.createGain();o.type=TY[k]||'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.2,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(sg);o.start(t);o.stop(t+d+.02);t+=d})}catch(e){}}
+const CH={sea:[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],win:[[261.6,329.6,392],[392,493.9,587.3],[220,261.6,329.6],[349.2,440,523.3]]};
+function tone(f,t,d,ty,v,D){let o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(D||mg);o.start(t);o.stop(t+d+.05)}
+function swell(t,d){if(!nb){nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);let a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}let s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nb;f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.08,t+d*.45);g.gain.linearRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(mg);s.start(t);s.stop(t+Math.min(d,2))}
+function noiseBuf(){if(!nb){nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);let a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}return nb}
+function kick(t,v){let o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.22)}
+function hat(t,v,f,d){let s=AC.createBufferSource(),h=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf();h.type='highpass';h.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(mg);s.start(t);s.stop(t+d+.02)}
+const MEL=[[3,-1,5,4,-1,3,4,5],[5,4,-1,3,4,-1,2,3],[3,4,5,-1,5,4,3,-1],[4,-1,5,3,-1,4,2,3]];
+function sched(){if(!MV||!AC||hold)return;let w=mode=='win',sp=w?.2:.27;while(nt<AC.currentTime+.4){let br=Math.floor(bt/8),c=CH[mode][br%4],k=bt%8;
+ if(w){
+  if(k==0){tone(c[0]/2,nt,sp*8,'sine',.15);c.forEach(f=>tone(f,nt,sp*8,'triangle',.035))}
+  tone(c[[0,1,2,1,2,1,2,1][k]]*2,nt,sp*1.6,'square',.05);if(k%2==0)tone(c[2]*4,nt,sp,'triangle',.05)
+ }else{
+  if(k==0){c.forEach(f=>tone(f,nt,sp*8,'triangle',.03));swell(nt,sp*8)}
+  if(k==0||k==3||k==4||k==6)tone(c[0]/2,nt,sp*.95,'triangle',.13);
+  if(k==0||k==4)kick(nt,.32);if(k==3&&br%2)kick(nt,.18);
+  if(k==2||k==6)hat(nt,.07,1800,.11);
+  hat(nt,k%2?.03:.018,7000,.04);
+  let ex=[c[0],c[1],c[2],c[0]*2,c[1]*2,c[2]*2],m=MEL[br%4][k];
+  if(m>=0){tone(ex[m],nt,sp*1.1,'square',.045);tone(ex[m],nt,sp*1.4,'triangle',.07)}
+ }
  nt+=sp;bt++}}
-function mStart(){if(!mOn)return;try{if(!AC)AC=new AudioContext();if(!mg){mg=AC.createGain();mg.connect(AC.destination)}AC.resume();nt=Math.max(nt,AC.currentTime+.1);if(!tm)tm=setInterval(sched,120)}catch(e){}}
-function mus(){mOn=!mOn;localStorage.pq_mu=mOn?1:0;if(mOn)mStart();head();sfx('click')}
-function ens(){if(!AC)AC=new AudioContext();if(!mg){mg=AC.createGain();mg.connect(AC.destination)}AC.resume()}
+function mStart(){if(!MV)return;try{ctx();AC.resume();nt=Math.max(nt,AC.currentTime+.1);if(!tm)tm=setInterval(sched,120)}catch(e){}}
+const VR=[['m','🎵','Nhạc nền'],['s','🔊','Hiệu ứng âm thanh']];
+function renderVol(){$('#vp').innerHTML='<div class="vh"><span>Âm thanh</span><button class="btn ghost vx" aria-label="Đóng" onclick="vclose()">✕</button></div>'+VR.map(([k,ic,lb])=>{let l=k=='m'?MV:SV;return `<div class="vr"><button class="btn ghost mb" aria-label="Bật/tắt ${lb}" onclick="vtog('${k}')">${l?ic:'🔇'}</button><div class="vc"><div class="vl">${lb} · ${l?l+'/5':'Tắt'}</div><div class="vk">${[1,2,3,4,5].map(n=>`<button class="${n<=l?'on':''}" style="height:${10+n*6}px" aria-label="${lb} mức ${n}" onclick="setLv('${k}',${n})"></button>`).join('')}</div></div></div>`}).join('')}
+function setLv(k,l){if(k=='m'){MV=l;lss('pq_mv6',l);if(l){LM=l;mStart()}}else{SV=l;lss('pq_sv6',l);if(l)LS=l}applyVol();renderVol();head();if(SV)sfx('click')}
+function vtog(k){setLv(k,(k=='m'?MV:SV)?0:(k=='m'?LM:LS))}
+function vpan(e){e.stopPropagation();let p=$('#vp');if(p.hidden){p.hidden=false;renderVol()}}
+function vclose(){$('#vp').hidden=true;sfx('click')}
+function ens(){ctx();AC.resume()}
 let sG;
-function suspense(){if(muted)return;try{ens();let t=AC.currentTime+.05,g=sG=AC.createGain();g.connect(AC.destination);let a=0,gap=.9;
+function suspense(){if(!SV)return;try{ens();let t=AC.currentTime+.05,g=sG=AC.createGain();g.connect(sg);let a=0,gap=.9;
  for(let i=0;i<9;i++){let o=AC.createOscillator(),e=AC.createGain();o.frequency.setValueAtTime(130,t+a);o.frequency.exponentialRampToValueAtTime(45,t+a+.18);e.gain.setValueAtTime(.4,t+a);e.gain.exponentialRampToValueAtTime(.001,t+a+.25);o.connect(e);e.connect(g);o.start(t+a);o.stop(t+a+.3);a+=gap;gap=Math.max(.3,gap*.82)}
  [196,220,247,262,294,330,349,392].forEach((f,i)=>[1,1.006].forEach(m=>{let o=AC.createOscillator(),e=AC.createGain(),s=t+i*.7;o.type='triangle';o.frequency.value=f*m;e.gain.setValueAtTime(.0001,s);e.gain.linearRampToValueAtTime(.03+i*.004,s+.4);e.gain.exponentialRampToValueAtTime(.0001,s+.85);o.connect(e);e.connect(g);o.start(s);o.stop(s+.9)}))}catch(e){}}
-function fan(){if(muted)return;try{ens();let t=AC.currentTime+.05;[[523,0],[659,.15],[784,.3],[1047,.45],[784,.75],[1047,.9],[1319,1.05],[1568,1.35]].forEach(([f,o])=>tone(f,t+o,.5,'square',.07));[523,659,784,1047].forEach(f=>tone(f,t+1.5,1.6,'triangle',.06))}catch(e){}}
-function cheer(){if(muted)return;try{ens();let t=AC.currentTime+.1,b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- for(let i=0;i<60;i++){let s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),x=t+Math.random()*2.6;s.buffer=b;f.type='highpass';f.frequency.value=1500;g.gain.setValueAtTime(.06,x);g.gain.exponentialRampToValueAtTime(.001,x+.07);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(x,Math.random()*.9,.08)}}catch(e){}}
-function pop(){if(muted||!AC)return;let t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.3)}
+function fan(D){if(!SV)return;try{ens();let t=AC.currentTime+.05;D=D||sg;[[523,0],[659,.15],[784,.3],[1047,.45],[784,.75],[1047,.9],[1319,1.05],[1568,1.35]].forEach(([f,o])=>tone(f,t+o,.5,'square',.07,D));[523,659,784,1047].forEach(f=>tone(f,t+1.5,1.6,'triangle',.06,D))}catch(e){}}
+function sad(D){if(!SV)return;try{ens();let t=AC.currentTime+.05,fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=1100;fl.connect(D||sg);[[392,0],[370,.5],[349,1]].forEach(([f,o])=>tone(f,t+o,.45,'sawtooth',.07,fl));let ob=AC.createOscillator(),g=AC.createGain();ob.type='sawtooth';ob.frequency.setValueAtTime(330,t+1.5);ob.frequency.exponentialRampToValueAtTime(110,t+2.6);g.gain.setValueAtTime(.0001,t+1.5);g.gain.linearRampToValueAtTime(.08,t+1.56);g.gain.exponentialRampToValueAtTime(.0001,t+2.7);ob.connect(g);g.connect(fl);ob.start(t+1.5);ob.stop(t+2.8)}catch(e){}}
+function cheer(D){if(!SV)return;try{ens();let t=AC.currentTime+.1,b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ for(let i=0;i<60;i++){let s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),x=t+Math.random()*2.6;s.buffer=b;f.type='highpass';f.frequency.value=1500;g.gain.setValueAtTime(.06,x);g.gain.exponentialRampToValueAtTime(.001,x+.07);s.connect(f);f.connect(g);g.connect(D||sg);s.start(x,Math.random()*.9,.08)}}catch(e){}}
+function pop(){if(!SV||!AC)return;let t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(60,t+.25);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(sg);o.start(t);o.stop(t+.3)}
 let fxT,fxC;
 function stopFx(){clearInterval(fxT);if(fxC)fxC.remove();fxC=null}
 function fire(){stopFx();let c=fxC=document.createElement('canvas');c.className='fx';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);let x=c.getContext('2d'),ps=[];
  const burst=()=>{let cx=c.width*(.1+Math.random()*.8),cy=c.height*(.1+Math.random()*.45),h=Math.random()*360;pop();for(let i=0;i<70;i++){let a=Math.random()*6.283,s=1+Math.random()*4.5;ps.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:h+Math.random()*50})}};
  burst();fxT=setInterval(burst,550);setTimeout(()=>clearInterval(fxT),9000);
  (function lp(){if(fxC!==c)return;x.clearRect(0,0,c.width,c.height);ps=ps.filter(p=>p.l>0);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.011;x.fillStyle=`hsla(${p.h},100%,65%,${Math.max(p.l,0)})`;x.fillRect(p.x,p.y,4,4)});requestAnimationFrame(lp)})()}
-addEventListener('pointerdown',()=>mStart());
-function mut(){muted=!muted;localStorage.pq_m=muted?1:0;$('#mt').textContent=muted?'🔇':'🔊';sfx('click')}
+['touchend','pointerup','click','keydown'].forEach(e=>addEventListener(e,unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{if(AC&&AC.state!=='running')AC.resume()}catch(e){}}});
+const scBus=()=>{ctx();scB=AC.createGain();scB.connect(sg);return scB};
+const killBus=()=>{try{if(scB){scB.gain.cancelScheduledValues(0);scB.gain.value=0;scB.disconnect()}}catch(e){}scB=null};
+
 const shuf=a=>[...a].sort(()=>Math.random()-.5),anim=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 const N=['PET','HDPE','PVC','LDPE','PP','PS','OTHER','BOSS NHỎ','BOSS CUỐI'];
 const PT=[[12,90],[38,84],[64,90],[86,74],[62,62],[36,54],[14,42],[36,30],[62,20]];
+/* ĐANG MỞ TẤT CẢ CÁC ẢI để xem lý thuyết. Đổi thành false để khoá ải lại như cũ. */
+const UNLOCK_ALL=true;
 let done=[],pos=0,st,hold=false,tt=[];
 const save=()=>{};
 let used={};
 const nextSet=i=>{let n=used[i]==null?0:1-used[i];used[i]=n;return n};
 /* ---- LÝ THUYẾT ---- */
 const T=[
-['Polyethylene terephthalate (polyetylen terephthalat)','PET, PETE','1','Polyester, đơn vị lặp lại –[O–CH₂–CH₂–O–CO–C₆H₄–CO]ₙ– (từ ethylene glycol và axit terephthalic).','Trong suốt, nhẹ, cứng, chống thấm khí và ẩm tốt; nóng chảy khoảng 250–260 °C.','Chai nước suối, chai nước ngọt, chai nước ép, khay trong suốt đựng thực phẩm, sợi polyester.','Chai dùng một lần: không đựng nước nóng, không để dưới nắng gắt, bỏ khi trầy xước hoặc biến dạng.','Phổ biến và hiệu quả nhất; tái chế thành sợi polyester, chai và bao bì mới.'],
-['High-density polyethylene (polyetylen mật độ cao)','HDPE (PE-HD)','2','Polyolefin mạch thẳng, ít phân nhánh: –[CH₂–CH₂]ₙ–; khối lượng riêng khoảng 0,94–0,97 g/cm³.','Cứng, dai, thường đục màu, chịu va đập và hóa chất tốt; nóng chảy khoảng 130 °C.','Chai sữa, chai dầu gội, chai nước giặt, can, thùng chứa, két nhựa.','Khá ổn định, dùng được cho thực phẩm; không dùng lại chai hóa chất để đựng đồ ăn uống.','Dễ thu gom và tái chế; thành ống, thùng, chai, gỗ nhựa.'],
-['Polyvinyl chloride (polyvinyl clorua)','PVC, V','3','–[CH₂–CHCl]ₙ–; chứa clo (khoảng 57% khối lượng).','Cứng (uPVC) hoặc mềm khi thêm chất hóa dẻo; bền thời tiết, khó cháy.','Ống nước, khung cửa, vỏ dây cáp điện, sàn nhựa, thẻ nhựa.','Không đốt vì sinh khí HCl và dioxin; PVC mềm có chất hóa dẻo, không dùng bọc hay đựng thực phẩm nóng nếu nhãn không cho phép.','Khó tái chế, ít điểm thu gom; lẫn vào PET làm hỏng mẻ tái chế.'],
-['Low-density polyethylene (polyetylen mật độ thấp)','LDPE (PE-LD)','4','Cùng đơn vị –[CH₂–CH₂]ₙ– nhưng mạch phân nhánh nhiều; khối lượng riêng khoảng 0,91–0,94 g/cm³.','Mềm, dẻo, trong mờ, chống ẩm tốt; nóng chảy khoảng 105–115 °C.','Túi ni-lông, màng bọc, chai bóp, màng phủ nông nghiệp.','Chịu nhiệt thấp, không dùng cho đồ nóng hoặc lò vi sóng; không xả túi ra sông, biển.','Tái chế được nhưng màng mỏng dễ vướng máy; cần điểm thu gom riêng, sạch và khô.'],
-['Polypropylene (polypropylen)','PP','5','–[CH₂–CH(CH₃)]ₙ–; polyolefin có nhánh methyl.','Nhẹ (khoảng 0,90 g/cm³), cứng, chịu nhiệt đến khoảng 160–170 °C, bền hóa chất.','Hộp đựng thức ăn, nắp chai, ống hút, bao dệt, đồ gia dụng.','Thường chịu được nước nóng; chỉ cho vào lò vi sóng khi nhãn ghi an toàn lò vi sóng.','Tái chế được và ngày càng được thu gom; thành chậu, khay, linh kiện ô tô.'],
-['Polystyrene (polystyren)','PS (EPS khi ở dạng xốp)','6','–[CH₂–CH(C₆H₅)]ₙ–; mạch có vòng benzen.','Cứng, giòn, nhẹ; dạng xốp EPS chứa phần lớn là khí nên cách nhiệt tốt.','Hộp xốp, ly xốp, khay xốp đựng thực phẩm, dao muỗng nhựa, vỏ hộp đĩa CD.','Không đựng đồ nóng, nhiều dầu mỡ hoặc cho vào lò vi sóng; styrene được IARC xếp nhóm 2A (có thể gây ung thư cho người).','Rất khó tái chế vì nhẹ, cồng kềnh, dễ bẩn; nhiều nơi không thu gom.'],
+['Polyethylene terephthalate (polyetylen terephthalat)','PET, PETE','1','Polyester, đơn vị lặp lại –[O–CH₂–CH₂–O–CO–C₆H₄–CO]ₙ– (từ ethylene glycol và axit terephthalic).','Trong suốt, nhẹ, cứng, chống thấm khí và ẩm tốt; nóng chảy khoảng 250–260 °C; mềm ở khoảng 70–80 °C.','Chai nước suối, chai nước ngọt, chai nước ép, khay trong suốt đựng thực phẩm, sợi polyester.','Chai dùng một lần: không đựng nước nóng, không để dưới nắng gắt, bỏ khi trầy xước hoặc biến dạng.','Có thể tái chế ở một số hệ thống (sợi polyester, chai, bao bì mới); cần kiểm tra quy định thu gom tại địa phương.'],
+['High-density polyethylene (polyetylen mật độ cao)','HDPE (PE-HD)','2','Polyolefin chủ yếu mạch thẳng, rất ít phân nhánh: –[CH₂–CH₂]ₙ–; khối lượng riêng khoảng 0,94–0,97 g/cm³.','Cứng, dai, thường đục màu, chịu va đập và hóa chất tốt; nóng chảy khoảng 130 °C.','Chai sữa, chai dầu gội, chai nước giặt, can, thùng chứa, két nhựa.','Một số sản phẩm HDPE được sản xuất cho tiếp xúc thực phẩm; phải kiểm tra nhãn và mục đích sử dụng. Không dùng lại chai hóa chất để đựng đồ ăn uống.','Có thể tái chế ở một số hệ thống (ống, thùng, chai, gỗ nhựa); cần kiểm tra quy định thu gom tại địa phương.'],
+['Polyvinyl chloride (polyvinyl clorua)','PVC, V','3','–[CH₂–CHCl]ₙ–; chứa clo (khoảng 57% khối lượng).','Cứng (uPVC) hoặc mềm khi thêm chất hóa dẻo; bền thời tiết, khó cháy, cách điện.','Ống nước, khung cửa, vỏ dây cáp điện, sàn nhựa, thẻ nhựa.','Không đốt vì sinh khí HCl và khói độc; PVC mềm có chất hóa dẻo, không dùng bọc hay đựng thực phẩm nóng nếu nhãn không cho phép.','Khó tái chế, ít điểm thu gom; lẫn vào PET làm hỏng mẻ tái chế.'],
+['Low-density polyethylene (polyetylen mật độ thấp)','LDPE (PE-LD)','4','Cùng đơn vị –[CH₂–CH₂]ₙ– nhưng mạch phân nhánh nhiều; khối lượng riêng khoảng 0,91–0,94 g/cm³.','Mềm, dẻo, trong mờ, chống ẩm tốt; nóng chảy khoảng 105–115 °C.','Túi ni-lông, màng bọc, chai bóp, màng phủ nông nghiệp.','Không kết luận chỉ dựa vào mã số: phải xem hướng dẫn của sản phẩm; màng bọc chỉ dùng trong lò vi sóng khi nhãn ghi rõ là phù hợp. Không xả túi ra sông, biển.','Tái chế được nhưng màng mỏng dễ vướng máy; cần điểm thu gom riêng, sạch và khô.'],
+['Polypropylene (polypropylen)','PP','5','–[CH₂–CH(CH₃)]ₙ–; polyolefin có nhánh methyl.','Nhẹ (khoảng 0,90 g/cm³), cứng, bền hóa chất; nóng chảy khoảng 160–170 °C (đây là nhiệt độ nóng chảy, không phải giới hạn nhiệt độ sử dụng).','Hộp đựng thức ăn, nắp chai, ống hút, bao dệt, đồ gia dụng.','Không phải hộp PP nào cũng an toàn trong lò vi sóng: chỉ dùng hộp có nhãn microwave-safe và theo đúng hướng dẫn.','Ngày càng được thu gom và tái chế thành chậu, khay, linh kiện ô tô.'],
+['Polystyrene (polystyren)','PS (EPS khi ở dạng xốp)','6','–[CH₂–CH(C₆H₅)]ₙ–; mạch có vòng benzen.','Cứng, giòn, nhẹ; dạng xốp EPS chứa phần lớn là khí nên cách nhiệt tốt.','Hộp xốp, ly xốp, khay xốp đựng thực phẩm, dao muỗng nhựa, vỏ hộp đĩa CD.','Hộp xốp có thể mềm hoặc biến dạng ở nhiệt độ cao: không cho vào lò vi sóng, để thức ăn quá nóng nguội bớt và để ráo dầu trước khi cho vào hộp. Styrene được IARC xếp nhóm 2A là phân loại nguy cơ của chất styrene, không có nghĩa mọi lần dùng hộp PS đều gây ung thư.','Rất khó tái chế vì nhẹ, cồng kềnh, dễ bẩn; nhiều nơi không thu gom.'],
 ['Các loại nhựa khác (Other): polycarbonate, PLA, ABS, nylon, nhựa nhiều lớp…','O, OTHER','7','Không có cấu trúc chung. Ví dụ PC chứa nhóm carbonate (từ bisphenol A); PLA là polyester từ axit lactic.','Rất đa dạng: PC trong suốt, cứng, chịu va đập; PLA có nguồn gốc sinh học, giòn hơn.','Bình nước tái sử dụng bằng PC, đĩa CD/DVD, ly nhựa sinh học PLA, bao bì nhiều lớp.','PC cũ có thể chứa BPA: ưu tiên sản phẩm ghi “BPA-free”, bỏ khi trầy xước hoặc để nóng.','Rất khó tái chế vì thành phần lẫn; PLA cần ủ công nghiệp, không tự phân hủy ngoài tự nhiên.'],
 ['Nhận diện nhựa an toàn',[
-['Cách đọc ký hiệu','• Số 1–7 trong tam giác mũi tên là mã nhận diện loại nhựa (1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS, 7 Other), không phải thang đo mức độ an toàn.<br>• Mã số không tự chứng minh sản phẩm dùng được với thực phẩm, lò vi sóng hay tái chế được tại địa phương.<br>• Chữ viết tắt (PET, HDPE, PP…) thường in kèm bên cạnh tam giác.<br>• Ký hiệu ly–nĩa thường chỉ vật liệu phù hợp tiếp xúc thực phẩm theo điều kiện nhà sản xuất ghi trên nhãn.<br>• Luôn đọc cả mã, biểu tượng và hướng dẫn trên nhãn, không chỉ nhìn một con số.'],
-['Phân biệt sản phẩm dùng một lần và có thể tái sử dụng','• Dựa vào thiết kế, nhãn và hướng dẫn của nhà sản xuất, không chỉ dựa vào mã nhựa.<br>• Dùng một lần: chai nước suối, ly, hộp thức ăn mang đi, khay đông lạnh, hộp sữa chua/bơ… thường không được thiết kế để hâm nóng hoặc dùng lâu dài.<br>• Tái sử dụng: hộp, chai dày chắc, có nắp kín, ghi rõ dùng nhiều lần hoặc rửa được bằng máy rửa chén.'],
-['Ký hiệu liên quan đến lò vi sóng, thực phẩm và nhiệt độ','• Microwave-safe: sản phẩm phù hợp dùng trong lò vi sóng theo hướng dẫn (ví dụ hé nắp khi hâm).<br>• Ly–nĩa: vật liệu phù hợp tiếp xúc thực phẩm theo điều kiện ghi nhãn.<br>• Giới hạn nhiệt độ và dishwasher safe (dùng được máy rửa chén): chỉ dùng trong phạm vi nhãn cho phép.<br>• Không có chỉ dẫn thì không giả định sản phẩm chịu nhiệt hay dùng được trong lò vi sóng.'],
-['Cách lựa chọn hộp đựng thực phẩm, đồ gia dụng và chai nước','• Hộp đựng thực phẩm: chọn loại chuyên dùng cho thực phẩm, có hướng dẫn nhiệt độ và mục đích sử dụng rõ ràng.<br>• Đồ gia dụng: ưu tiên sản phẩm ghi rõ dùng cho thực phẩm, giới hạn nhiệt độ, khả năng dùng máy rửa chén/lò vi sóng và hướng dẫn vệ sinh.<br>• Chai nước: chọn chai ghi rõ dùng cho đồ uống và tái sử dụng; tuân thủ hướng dẫn vệ sinh/nhiệt độ; không dùng lại chai từng chứa hóa chất.'],
-['Khi nào nên hạn chế dùng đồ nhựa','• Khi đựng thức ăn nóng, nhiều dầu mỡ mà đồ nhựa không có chỉ dẫn chịu nhiệt phù hợp.<br>• Khi sản phẩm nứt, trầy sâu, biến dạng, đổi màu hoặc có mùi lạ.<br>• Khi không rõ hướng dẫn sử dụng hoặc mục đích của sản phẩm.<br>• Tránh để nhựa tiếp xúc trực tiếp với lửa/bếp hoặc để dưới nắng gắt.'],
-['Quy tắc 3R','• Reduce: giảm mua và từ chối đồ nhựa không cần thiết.<br>• Reuse: tái sử dụng đồ được thiết kế cho mục đích đó và còn nguyên vẹn.<br>• Recycle: phân loại theo quy định và chỉ chuyển các loại nhựa mà hệ thống thu gom địa phương tiếp nhận.']
+['Mã số 1–7','Là mã nhận diện loại nhựa (1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS, 7 Other). Mã không cho biết mức độ an toàn và không bảo đảm sản phẩm được tái chế nơi bạn sống.'],
+['Ký hiệu trên nhãn','Ly–nĩa: vật liệu phù hợp tiếp xúc thực phẩm theo điều kiện ghi trên nhãn. Microwave-safe: dùng được trong lò vi sóng theo hướng dẫn.'],
+['Dùng một lần hay tái sử dụng','Dựa vào thiết kế, nhãn và hướng dẫn của nhà sản xuất, không chỉ dựa vào mã nhựa. Chai, ly, hộp mang đi thường dùng một lần.'],
+['Nhiệt độ','Không có chỉ dẫn chịu nhiệt thì không dùng đựng đồ nóng, nhiều dầu mỡ; tránh lửa trực tiếp và nắng gắt.'],
+['Khi nào ngừng dùng','Khi sản phẩm nứt, trầy sâu, biến dạng, đổi màu hoặc có mùi lạ.'],
+['Quy tắc 3R','Reduce: giảm đồ nhựa không cần thiết. Reuse: tái sử dụng đồ đúng mục đích, còn nguyên vẹn. Recycle: chỉ chuyển loại nhựa mà hệ thống thu gom địa phương tiếp nhận.']
 ]]];
 const mk=a=>a.map(x=>({n:x[0],e:x[1],c:x[2]}));
-const IT=[mk([['Chai nước suối','💧',0],['Chai nước ngọt','🥤',0],['Chai sữa','🥛',1],['Chai dầu gội','🧴',1],['Vỏ dây cáp điện','🔌',2],['Túi ni-lông','🛍️',3],['Chai bóp','🍅',3],['Hộp đựng thức ăn','🍱',4],['Ly xốp','☕',5],['Bao bì nhiều lớp','🍬',6]]),
-mk([['Chai nước ép','🧃',0],['Khay trong suốt đựng thực phẩm','🥗',0],['Chai nước giặt','🧺',1],['Thùng chứa','🛢️',1],['Khung cửa','🚪',2],['Màng phủ nông nghiệp','🌱',3],['Nắp chai','🧢',4],['Ống hút','🍹',4],['Dao muỗng nhựa','🍴',5],['Ly nhựa sinh học','🌿',6]])];
+const IT=[mk([['Chai nước suối','',0],['Chai nước ngọt','',0],['Chai sữa','',1],['Chai dầu gội','',1],['Vỏ dây cáp điện','',2],['Túi ni-lông','',3],['Chai bóp mật ong','',3],['Hộp đựng thức ăn','',4],['Vỏ hộp đĩa CD (jewel case)','',5],['Đĩa CD','',6]]),
+mk([['Chai nước ép','',0],['Khay trong suốt đựng thực phẩm','',0],['Chai nước giặt','',1],['Thùng chứa','',1],['Khung cửa','',2],['Màng phủ nông nghiệp','',3],['Nắp chai nước','',4],['Ống hút nhựa','',4],['Dao muỗng nhựa','',5],['Ly nhựa sinh học','',6]])];
 const B=['PET','HDPE','PVC','LDPE','PP','PS','OTHER'],COL=['#4cc9f0','#ffd166','#ef476f','#06d6a0','#c77dff','#ff9f1c','#adb5bd'];
 /* ---- MÀN HÌNH ---- */
-function head(){$('#pg').textContent=done.length+'/9';$('#mt').textContent=muted?'🔇':'🔊';$('#mu').textContent='🎵';$('#mu').classList.toggle('off',!mOn)}
+function head(){$('#pg').textContent=done.length+'/9';$('#sv').textContent=(MV||SV)?'🔊':'🔇'}
 const boat=z=>`<div class="bt" style="width:${14*z}px;height:${12*z}px"><div style="position:absolute;bottom:0">${spr(SP.boat,z)}</div><div style="position:absolute;left:${z*2.5}px;bottom:${z*2.5}px">${spr(SP.girl,z*.75)}</div></div>`;
 const stars=n=>Array.from({length:n},()=>`<i class="st" style="left:${Math.random()*100}%;top:${Math.random()*55}%;animation-delay:${Math.random()*2}s"></i>`).join('');
 const wvs=n=>Array.from({length:n},(_,i)=>`<div class="wv" style="top:${(i+.5)*100/n}%;animation-duration:${5+i}s,${2+i*.5}s"></div>`).join('');
 function intro(){head();
- v.innerHTML=`<div class="cine"><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div class="brand" style="font-size:54px">PLASTIC QUEST</div><div class="qm">Bật loa để trải nghiệm tốt nhất</div><button class="btn" onclick="mStart();cine()">Bắt đầu hành trình</button></div></div></div>`}
+ v.innerHTML=`<div class="cine"><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div class="brand" style="font-size:54px">PLASTIC QUEST</div><div class="qm">Bật loa để trải nghiệm tốt nhất</div><button class="btn" onclick="unlock();cine()">Bắt đầu hành trình</button></div></div></div>`}
 function cine(){sfx('click');
  v.innerHTML=`<div class="cine"><div id="sc"></div><div class="lb t"></div><div class="lb b"></div><button class="btn ghost skip" onclick="sfx('click');map()">Bỏ qua »</button></div>`;
  const H=$('.cine').clientHeight,gs=H>=480?6:5,bz=H>=480?8:6;
  const A=[
  [`<div class="sky cam"><div class="mn"></div>${stars(40)}<div class="sea2">${wvs(4)}</div><div class="beach"></div><div class="jk" style="left:52%;bottom:78px;z-index:1">${spr(SP.trash,gs-2)}</div><div class="jk" style="left:70%;bottom:56px;z-index:3">${spr(SP.trash,gs-1)}</div><div class="jk" style="left:87%;bottom:84px;z-index:1">${spr(SP.trash,gs)}</div><div class="wk"><div class="ex">!</div>${spr(SP.girl,gs)}</div></div>`,6400],
- [`<div class="sand"><div class="cam2" style="position:absolute;inset:0"><div class="np"><div class="mh">NHẬT BÁO BIỂN XANH</div><div class="hd">KHO BÁU BỊ CHÔN VÙI DƯỚI RÁC THẢI</div><div style="display:flex;gap:10px;align-items:center;justify-content:center"><div>${buried(4,1)}</div><div class="sb">Ngoài khơi xa, ai gỡ hết rác sẽ tìm thấy kho báu.</div></div><div class="ln"><i></i><i></i></div></div></div></div>`,5000],
+ [`<div class="sand"><div class="cam2" style="position:absolute;inset:0"><div class="np"><div class="mh">NHẬT BÁO BIỂN XANH</div><div class="hd">KHO BÁU BỊ CHÔN VÙI DƯỚI RÁC THẢI</div><div class="rw"><div>${buried(4,1)}</div><div class="nt">Ngoài khơi xa, ai gỡ hết rác sẽ tìm thấy kho báu.</div></div><div class="ln"><i></i><i></i></div></div></div></div>`,5000],
  [`<div class="dawn"><div class="sun rise"></div><div class="sea2">${wvs(5)}</div><div class="bw in">${boat(bz)}<div class="wl"><div class="wv"></div></div></div></div>`,4200],
  [`<div class="dawn"><div class="sun"></div><div class="sea2">${wvs(5)}</div><div class="bw sail">${boat(bz)}<div class="wl"><div class="wv"></div></div></div><div class="ttl">PLASTIC QUEST</div><div class="go"><button class="btn" style="animation:fi 1s 3.5s both" onclick="sfx('click');map()">Bắt đầu</button></div></div>`,0]];
  let i=0;const show=()=>{let s=$('#sc');if(!s||i>=A.length)return;let [h,d]=A[i++];s.innerHTML=h;s.style.opacity=1;if(i<A.length)setTimeout(()=>{let s=$('#sc');if(s){s.style.opacity=0;setTimeout(show,700)}},d)};show()}
+const ISL=[[8,66],[54,44],[88,38],[92,95],[22,76],[78,26],[46,12]],RKO=[[24,62],[50,76],[76,78],[78,58],[24,34],[48,38],[52,26]],WP=[[52,95],[76,93],[27,52],[84,56]],TR=['🥤','🥛','🔌','🛍️','🍱','☕','💿','🏷️','👑'];
+let trashGot={},trashN=0,SE=null;const KEYS={},KM={ArrowUp:'U',w:'U',W:'U',ArrowDown:'D',s:'D',S:'D',ArrowLeft:'L',a:'L',A:'L',ArrowRight:'R',d:'R',D:'R',' ':'F'};
+addEventListener('keydown',e=>{let k=KM[e.key];if(k&&SE){e.preventDefault();KEYS[k]=1}});addEventListener('keyup',e=>{let k=KM[e.key];if(k)KEYS[k]=0});addEventListener('blur',()=>{for(let k in KEYS)KEYS[k]=0});
+function decor(){let z=innerWidth<600?3:4;return ISL.map(([x,y])=>`<div class="dc" style="left:${x}%;top:${y}%">${spr(SP.isl,z)}</div>`).join('')+RKO.map(([x,y])=>`<div class="dc ob" style="left:${x}%;top:${y}%;font-size:30px">🪨</div>`).join('')+WP.map(([x,y])=>`<div class="dc wp" style="left:${x}%;top:${y}%;font-size:40px">🌀</div>`).join('')+[0,1].map(i=>`<div class="dc" id="sk${i}" style="left:50%;top:50%">${spr(SP.shark,innerWidth<600?2:3)}</div>`).join('')}
+function guard(a,i){let dead=done.includes(i),sc=innerWidth<600?2:3,off=i>6?42:36,L=a[0]>70;return `<div id="g${i}" class="gd${dead?' dead':''}${L?' l':''}" style="left:calc(${a[0]}% ${L?'-':'+'} ${off}px);top:${a[1]}%"><div class="gi" style="animation-delay:${i*.13}s">${mon(i,sc)}</div></div>`}
+function trail(){let o='';for(let i=0;i<8;i++)for(let k=1;k<4;k++){let key=i+'_'+k;if(trashGot[key])continue;let a=PT[i],b=PT[i+1],x=a[0]+(b[0]-a[0])*k/4,y=a[1]+(b[1]-a[1])*k/4;o+=`<span class="tz" data-k="${key}" data-x="${x}" data-y="${y}" style="left:${x}%;top:${y}%">${TR[i+1]}</span>`}return o}
 const cur=()=>{let i=0;while(done.includes(i))i++;return i};
 const clearTT=()=>{tt.forEach(clearTimeout);tt=[];try{if(sG)sG.gain.setValueAtTime(0,AC.currentTime)}catch(e){}};
-function map(){stopFx();clearTT();hold=false;mode='sea';head();let p=done.length,c=cur(),all=done.includes(8);pos=Math.min(c,8);
- v.innerHTML=`<div class="sea">${wvs(7)}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${PT.map(a=>a.join(',')).join(' ')}" fill="none" stroke="#ffffff55" stroke-width="3" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/></svg>
- <button class="chest${all?' glow':''}" aria-label="Rương kho báu" onclick="${all?'treasure()':'lockMsg(9)'}" style="left:86%;top:8%">${buried(6,1-p/9)}</button>
- ${PT.map((a,i)=>`<button class="nd ${i>6?'boss ':''}${done.includes(i)?'dn':i==c?'av':'lk'}" style="left:${a[0]}%;top:${a[1]}%" onclick="${i<=c?`go(${i},this)`:`lockMsg(${i})`}">${done.includes(i)?'✓':i+1}<small>${N[i]}</small></button>`).join('')}
- <div class="hero" id="hero" style="left:${PT[pos][0]}%;top:${PT[pos][1]}%"><span id="flip" style="display:block">${boat(4)}</span></div></div><div class="qm" id="mh" style="margin-top:8px;font-size:24px">${all?'Rương kho báu đã sáng lên! Hãy bấm vào rương ở góc trên bên phải.':'Hãy vượt lần lượt từng ải. Ải tiếp theo: '+N[c]}</div>`}
+function stopSea(){if(SE){cancelAnimationFrame(SE.raf);SE=null}}
+function map(){stopFx();clearTT();killBus();stopTimer();stopSea();hold=false;mode='sea';head();let c=cur(),all=done.includes(8),p=done.length;
+ v.innerHTML=`<div class="qh" style="margin-bottom:6px"><span id="sh"></span><span id="sr" class="qm"></span><span class="qm">WASD / ↑←↓→ để lái · Space để bắn</span></div><div class="sea" id="sea">${wvs(7)}${decor()}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${PT.map(a=>a.join(',')).join(' ')}" fill="none" stroke="#ffffff55" stroke-width="3" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/></svg><button class="chest${all?' glow':''}" aria-label="Rương kho báu" onclick="${all?'treasure()':'lockMsg(9)'}" style="left:86%;top:8%">${buried(6,1-p/9)}</button>${trail()}${PT.map((a,i)=>`<button class="nd ${i>6?'boss ':''}${done.includes(i)?'dn':(UNLOCK_ALL||i==c)?'av':'lk'}" style="left:${a[0]}%;top:${a[1]}%">${done.includes(i)?'✓':i+1}<small>${N[i]}</small></button>`).join('')}${PT.map(guard).join('')}<div class="hero live" id="hero"><span id="flip" style="display:block">${boat(4)}</span></div></div><div class="vpad"><div class="dp"><button data-k="U" style="grid-area:1/2">▲</button><button data-k="L" style="grid-area:2/1">◀</button><button data-k="R" style="grid-area:2/3">▶</button><button data-k="D" style="grid-area:3/2">▼</button></div><button class="btn fb" data-k="F">BẮN</button></div><div class="qm" id="mh" style="margin-top:8px;font-size:24px">${all?'Rương kho báu đã sáng lên! Hãy lái thuyền tới rương ở góc trên bên phải.':'Lái thuyền theo đường rác tới từng ải, tránh đá ngầm, xoáy nước, cá mập. Ải tiếp theo: '+N[c]}</div>`;
+ document.querySelectorAll('.vpad [data-k]').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();KEYS[k]=1};['pointerup','pointerleave','pointercancel'].forEach(t=>b['on'+t]=()=>KEYS[k]=0)});
+ const el=$('#sea'),W=el.clientWidth,H=el.clientHeight,a=PT[pos],px=a[0]/100*W,py=a[1]/100*H,d=Math.hypot(W/2-px,H/2-py)||1;
+ SE={x:px+(W/2-px)/d*70,y:py+(H/2-py)/d*70,dir:[1,0],hp:3,inv:0,cd:1.5,fcd:0,bl:[],last:performance.now(),m:PT.map((a,i)=>({hp:3,st:0,s:'r',t:1+i*.3,n:0})),sh:[{x:W*.2,y:H*.78,d:1},{x:W*.8,y:H*.5,d:-1}]};hud();SE.raf=requestAnimationFrame(seaLoop)}
+function hud(){if(SE&&$('#sh')){$('#sh').innerHTML=hearts(SE.hp);$('#sr').textContent='Rác đã thu: '+trashN}}
+function hurt(){let S=SE;if(!S||S.inv>0)return;S.inv=1.4;S.hp--;sfx('bad');hud();if(S.hp<=0){let e=$('#sea'),a=PT[pos];S.hp=3;S.x=a[0]/100*e.clientWidth+(a[0]<50?60:-60);S.y=a[1]/100*e.clientHeight-50;S.cd=1.5;S.inv=2;hud();$('#mh').textContent='Thuyền bị chìm! Bạn được đưa về ải gần nhất, hãy cẩn thận hơn nhé.'}}
+function mkB(x,y,vx,vy,p){let e=document.createElement('i');e.className='bl'+(p?' p':'');$('#sea').appendChild(e);SE.bl.push({x,y,vx,vy,p,e,l:p?1:4})}
+function enter(i){if(!UNLOCK_ALL&&i>cur()){SE.cd=2;lockMsg(i);return false}stopSea();pos=i;sfx('click');if(i<7)sail(i);else theory(i);return true}
+function seaLoop(now){let el=$('#sea');if(!SE||!el||!el.isConnected){SE=null;return}
+ let S=SE,dt=Math.min(.05,(now-S.last)/1000),W=el.clientWidth,H=el.clientHeight,sp=Math.max(130,Math.min(250,W*.2)),dx=(KEYS.R?1:0)-(KEYS.L?1:0),dy=(KEYS.D?1:0)-(KEYS.U?1:0),L=Math.hypot(dx,dy),fl=$('#flip');S.last=now;
+ if(L){dx/=L;dy/=L;S.dir=[dx,dy];if(dx)fl.style.transform=dx<0?'scaleX(-1)':''}
+ S.x+=dx*sp*dt;S.y+=dy*sp*dt;
+ WP.forEach(([wx,wy])=>{let ex=wx/100*W-S.x,ey=wy/100*H-S.y,d=Math.hypot(ex,ey)||1;if(d<85){S.x+=(ex/d*.5-ey/d*.9)*60*dt;S.y+=(ey/d*.5+ex/d*.9)*60*dt}});
+ ISL.forEach(([ix,iy])=>{let cx=ix/100*W,cy=iy/100*H,ex=S.x-cx,ey=S.y-cy,d=Math.hypot(ex,ey)||1;if(d<46){S.x=cx+ex/d*46;S.y=cy+ey/d*46}});
+ RKO.forEach(([rx,ry])=>{let cx=rx/100*W,cy=ry/100*H,ex=S.x-cx,ey=S.y-cy,d=Math.hypot(ex,ey)||1;if(d<30){S.x=cx+ex/d*30;S.y=cy+ey/d*30;hurt()}});
+ S.x=Math.max(20,Math.min(W-20,S.x));S.y=Math.max(30,Math.min(H-20,S.y));
+ S.sh.forEach((s,i)=>{s.x+=s.d*75*dt;if(s.x>W+30)s.d=-1;if(s.x<-30)s.d=1;let e=$('#sk'+i);e.style.left=s.x+'px';e.style.top=s.y+'px';e.style.transform='translate(-50%,-50%)'+(s.d<0?' scaleX(-1)':'');if(Math.hypot(s.x-S.x,s.y-S.y)<40)hurt()});
+ PT.forEach((a,i)=>{let m=S.m[i];if(done.includes(i))return;let lf=a[0]>70,mx=a[0]/100*W+(lf?-1:1)*((i>6?42:36)+18),my=a[1]/100*H,g=$('#g'+i),d=Math.hypot(S.x-mx,S.y-my);m.x=mx;m.y=my;
+  if(m.st>0){m.st-=dt;if(m.st<=0){m.hp=3;g.classList.remove('stun');g.style.opacity=1}return}
+  m.t-=dt;if(m.t<=0){if(m.s=='f'){m.n--;m.t=.75;if(m.n<=0){m.s='r';m.t=2.6;g.classList.add('vul')}}else{m.s='f';m.n=3;m.t=.5;g.classList.remove('vul')}}});
+ S.fcd-=dt;if(KEYS.F&&S.fcd<=0){S.fcd=.4;mkB(S.x,S.y,S.dir[0]*380,S.dir[1]*380,1);sfx('click')}
+ S.bl=S.bl.filter(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;let hit=b.l<=0||b.x<0||b.y<0||b.x>W||b.y>H;
+  if(!hit&&!b.p&&Math.hypot(b.x-S.x,b.y-S.y)<20){hurt();hit=true}
+  if(!hit&&b.p)PT.forEach((a,i)=>{let m=S.m[i];if(hit||done.includes(i)||m.st>0||m.x==null)return;if(Math.hypot(b.x-m.x,b.y-m.y)<28){hit=true;m.hp--;sfx('hit');let g=$('#g'+i);g.style.opacity=.4+m.hp*.2;if(m.hp<=0){m.st=7;g.classList.add('stun');g.classList.remove('vul')}}});
+  if(hit)b.e.remove();else{b.e.style.left=b.x+'px';b.e.style.top=b.y+'px'}return !hit});
+ document.querySelectorAll('.tz').forEach(t=>{if(Math.hypot(t.dataset.x/100*W-S.x,t.dataset.y/100*H-S.y)<28){trashGot[t.dataset.k]=1;trashN++;t.remove();sfx('ok');if(trashN%5==0&&S.hp<3)S.hp++;hud()}});
+ S.cd-=dt;S.inv-=dt;let h=$('#hero');h.style.left=S.x+'px';h.style.top=S.y+'px';h.style.opacity=S.inv>0&&Math.floor(now/90)%2?.3:1;
+ if(S.cd<=0){let ent=PT.findIndex(a=>Math.hypot(a[0]/100*W-S.x,a[1]/100*H-S.y)<30);if(ent>=0&&enter(ent))return;
+  if(Math.hypot(.86*W-S.x,.08*H-S.y)<40){if(done.includes(8)){treasure();return}S.cd=2;lockMsg(9)}}
+ S.raf=requestAnimationFrame(seaLoop)}
 function lockMsg(i){sfx('bad');$('#mh').textContent=i==9?'Hãy hạ Boss cuối để mở rương.':'Ải này chưa mở. Hãy vượt ải '+N[cur()]+' trước.'}
 function go(i,b){
  let h=$('#hero');$('#flip').style.transform=PT[i][0]<PT[pos][0]?'scaleX(-1)':'';h.classList.add('walk');h.style.left=PT[i][0]+'%';h.style.top=PT[i][1]+'%';pos=i;
  let t=setInterval(()=>sfx('step'),180);setTimeout(()=>{clearInterval(t);i==8?boss():theory(i)},1050)}
 function theory(i){let t=T[i],body;
- if(i==7)body=t[1].map(s=>`<div class="rs"><h3>${s[0]}</h3><ul>${s[1].split('<br>').map(x=>`<li>${x.replace('• ','')}</li>`).join('')}</ul></div>`).join('');
+ if(i==7)body=t[1].map(r=>`<div class="row"><b>${r[0]}</b>${r[1]}</div>`).join('');
  else body=`<div class="row"><div class="tri"><div><b>Tên gọi</b>${t[0]}</div><div><b>Ký hiệu viết tắt</b>${t[1]}</div><div><b>Mã số</b>${t[2]}</div></div></div>`+[['Cấu trúc hóa học',3],['Tính chất vật lý',4],['Ứng dụng',5],['Lưu ý khi sử dụng',6],['Khả năng tái chế',7]].map(([l,k])=>`<div class="row"><b>${l}</b>${t[k]}</div>`).join('');
- v.innerHTML=`<div class="box${i==7?' rd':''}"><div style="color:${i==7?'#ffe08a':'var(--gold)'};font-size:30px">${i<7?'Ải '+(i+1):'Boss nhỏ'} · ${N[i]}</div>${body}<div style="color:var(--mut);font-size:18px;margin-top:8px">Nguồn tham khảo: ASTM D7611, ISO 1043-1, US EPA, FDA, Singapore Food Agency, IARC.</div>${i==7?'<div class="row"><b>Nguồn tham khảo về sử dụng nhựa tiếp xúc thực phẩm</b><a target="_blank" rel="noopener" href="https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/safe-use-of-plastic-food-packaging">Singapore Food Agency</a> · <a target="_blank" rel="noopener" href="https://www.fda.gov/food/food-ingredients-packaging/food-packaging-other-substances-come-contact-food-information-consumers">FDA</a> · <a target="_blank" rel="noopener" href="https://www.epa.gov/plastics/what-you-can-do-reduce-plastic-waste">US EPA</a></div>':''}<button class="btn" onclick="sfx('click');quiz(${i})">Thử thách</button><button class="btn ghost" onclick="map()">Bản đồ</button></div>`}
+ v.innerHTML=`<div class="box"><div style="color:var(--gold);font-size:30px">${i<7?'Ải '+(i+1)+' · '+N[i]:'Boss nhỏ · '+T[7][0]}</div>${body}<button class="btn" onclick="sfx('click');quiz(${i})">Thử thách</button><button class="btn ghost" onclick="map()">Bản đồ</button></div>`}
 const gx=()=>4+st.s*(st.i==7?38:62)/10;
-function quiz(i){let n=nextSet(i);st={i,q:shuf((n?Q2:Q)[i]).slice(0,10),k:0,s:0};let m=i==7;
- v.innerHTML=`<div class="arena"><div class="ah battle-boat" id="ah" style="left:4%">${boat(3)}</div><div class="at" id="tg">${m?spr(SP.bag,5):spr(SP.trash,5)}</div><div class="hp"><i id="hp" style="width:100%"></i></div></div><div class="box${m?' rd':''}" id="qb"></div>`;ask()}
+function quiz(i){let n=nextSet(i);st={i,q:shuf((n?Q2:Q)[i]).slice(0,10),k:0,s:0,hp:3};let m=i==7;
+ v.innerHTML=`<div class="arena"><div class="ah battle-boat" id="ah" style="left:4%">${boat(3)}</div><div class="at" id="tg">${mon(i,m?5:msc())}</div><div class="hp"><i id="hp" style="width:100%"></i></div></div><div class="box" id="qb"></div>`;ask()}
+let qt;
+const stopTimer=()=>{clearInterval(qt);qt=null};
+function startTimer(){stopTimer();const L=20,t0=Date.now(),tb=$('#tb'),ts=$('#ts');
+ qt=setInterval(()=>{if(!tb||!tb.isConnected){stopTimer();return}let r=L-(Date.now()-t0)/1000;if(r<=0){stopTimer();pick(null);return}
+  tb.style.width=r/L*100+'%';tb.className=r<L*.2?'d':r<L*.45?'w':'';ts.textContent='⏱ '+Math.ceil(r)+'s'},100)}
 function ask(){let {q,k,s}=st,[t,...o]=q[k];
- $('#qb').innerHTML=`<div class="qh"><span class="qm">Câu ${k+1}/10 · Đúng ${s}</span><button class="btn ghost exit-round" onclick="exitRound()">Thoát trận</button></div><div class="qq">${t}</div><div class="ops">${shuf(o.map((x,j)=>[x,j==0])).map(x=>`<button class="opt" data-ok="${x[1]?1:0}" onclick="pick(this)">${x[0]}</button>`).join('')}</div><button class="btn" id="nx" style="visibility:hidden" onclick="nxt()">Tiếp</button>`}
-function pick(b){let ok=b.dataset.ok==1,h=$('#ah');document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==1)x.classList.add('ok')});
- if(ok){st.s++;sfx(st.i==7?'hit':'ok');h.style.left=gx()+'%';anim(h,'jump');anim($('#tg'),'flash');$('#hp').style.width=(10-st.s)*10+'%'}else{b.classList.add('no');sfx('bad');anim(h,'shake')}
- $('#nx').style.visibility='visible'}
-function nxt(){sfx('click');if(++st.k<10)ask();else end()}
-function end(){let p=st.s>=8,i=st.i;if(p){$('#hp').style.width='0%';if(!done.includes(i)){done.push(i);save()}}sfx(p?'win':'bad');head();
- v.innerHTML=`<div class="box" style="text-align:center"><div style="font-size:36px;color:var(--${p?'ok':'bad'})">${p?(i==7?'Boss Nhận diện nhựa an toàn đã bị hạ':'Vượt ải!'):'Chưa vượt ải'}</div><div>${st.s}/10 · ${p?(i<7?'Mảnh bản đồ '+(i+1)+'/7':'Boss cuối đã mở'):'Cần đúng ít nhất 8 câu'}</div><div class="${p?'jump':''}" style="display:flex;justify-content:center;margin:16px">${spr(SP.girl,6)}</div>${p?'':`<button class="btn ghost" onclick="theory(${i})">Học lại</button><button class="btn" onclick="quiz(${i})">Thử lại</button>`}<button class="btn${p?'':' ghost'}" onclick="map()">Bản đồ</button></div>`}
+ $('#qb').innerHTML=`<div class="qh"><span class="qm">Câu ${k+1}/10 · Đúng ${s}</span><span id="hr">${hearts(st.hp)}</span><button class="btn ghost exit-round" onclick="exitRound()">Thoát trận</button></div><div class="tmw"><div class="tm"><i id="tb"></i></div><span id="ts">⏱</span></div><div class="qq">${t}</div><div class="ops">${shuf(o.map((x,j)=>[x,j==0])).map(x=>`<button class="opt" data-ok="${x[1]?1:0}" onclick="pick(this)">${x[0]}</button>`).join('')}</div><div id="wy"></div><button class="btn" id="nx" style="visibility:hidden" onclick="nxt()">Tiếp</button>`;startTimer()}
+function pick(b){stopTimer();let ok=!!b&&b.dataset.ok==1,h=$('#ah');document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==1)x.classList.add('ok')});
+ if(ok){st.s++;sfx(st.i==7?'hit':'ok');h.style.left=gx()+'%';anim(h,'jump');anim($('#tg'),'flash');$('#hp').style.width=(10-st.s)*10+'%'}else{if(b)b.classList.add('no');else $('#ts').textContent='Hết giờ!';st.hp--;$('#hr').innerHTML=hearts(st.hp);anim($('#hr'),'shake');sfx('bad');anim(h,'shake')}
+ let ca=st.q[st.k][1];$('#wy').innerHTML=`<div class="rs"><h3>${ok?'Chính xác!':(b?'Chưa đúng.':'Hết giờ.')}</h3>${expl(ok,b,ca)}</div>`;$('#nx').style.visibility='visible'}
+const tk=x=>x.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[];
+const TIP={'Tên gọi':'Tên đầy đủ giúp bạn đoán ra ký hiệu viết tắt.','Mã số':'Nhớ dãy 1–7: PET, HDPE, PVC, LDPE, PP, PS, OTHER.','Cấu trúc hóa học':'Tìm nhóm đặc trưng trong mạch: clo (PVC), vòng benzen (PS), nhánh methyl (PP).','Tính chất vật lý':'Gắn tính chất với món đồ quen thuộc để nhớ lâu.','Ứng dụng':'Hình dung món đồ bạn hay dùng làm từ loại nhựa này.','Lưu ý khi sử dụng':'Nhãn không cho phép thì đừng đun nóng hay dùng sai mục đích.','Khả năng tái chế':'Luôn kiểm tra quy định thu gom nơi bạn sống.'};
+const near=(i,txt)=>{let w=new Set(tk(txt)),bs=0,b=-1,own=0;T.slice(0,7).forEach((t,j)=>{let c=tk(t.slice(2).join(' ')).filter(y=>w.has(y)).length;if(j==i)own=c;else if(c>bs){bs=c;b=j}});return bs>=2&&bs>own?b:-1};
+const XT={'Tên gọi':['Đây là phần tên gọi của {n}: {f}','Muốn nhớ {n} thì bắt đầu từ cái tên: {f}'],'Mã số':['Mã nhận diện in ở đáy sản phẩm: {f}','Con số trong tam giác mũi tên đã nói rõ: {f}'],'Cấu trúc hóa học':['Soi vào mạch phân tử của {n} sẽ thấy: {f}','Điểm khác biệt nằm ở cấu trúc: {f}'],'Tính chất vật lý':['Tính chất làm nên công dụng của {n}: {f}','Hãy nhớ “tính cách” của {n}: {f}'],'Ứng dụng':['Những món quen thuộc làm từ {n}: {f}','Nhìn quanh nhà sẽ thấy {n} ở: {f}'],'Lưu ý khi sử dụng':['Quy tắc dùng cho {n}: {f}','Để an toàn với {n}, cần nhớ: {f}'],'Khả năng tái chế':['Còn chuyện tái chế {n}: {f}','Đường đi của {n} sau khi bỏ: {f}']};
+function expl(ok,b,ca){let i=st.i,r=wr(i,st.q[st.k][0],ca),p='<p style="margin:4px 0">',nm=i==7?'nhận diện nhựa':N[i],tp=XT[r[0]]||['Theo mục “{l}” của bài: {f}'],f=r[1].replace(/\.$/,''),
+ why=tp[(st.k+i)%tp.length].replace('{n}',()=>nm).replace('{l}',()=>r[0]).replace('{f}',()=>f);
+ let h=p+'<b style="color:#06d6a0">'+(ok?'Đúng rồi':'Đáp án đúng')+' ➜ '+ca+'</b></p>'+p+'💡 '+why+'.</p>';
+ if(!ok&&b){let j=i<7?near(i,b.textContent):-1,y='«'+b.textContent+'»';h+=p+'🔎 '+(j>=0?y+' nghe giống đặc điểm của '+N[j]+' hơn là '+nm+' – rất dễ nhầm đấy.':y+' không khớp với phần kiến thức ở trên nên chưa chọn được.')+'</p>'}
+ else if(!ok)h+=p+'⏰ Hết giờ rồi – lần sau cứ lướt các ý chính rồi chọn nhanh hơn nhé.</p>';
+ return h}
+function wr(i,q,a){let t=T[i],S=i==7?t[1]:[['Tên gọi',t[0]+' ('+t[1]+')'],['Mã số','Mã nhận diện của '+t[1]+' là '+t[2]+'.'],['Cấu trúc hóa học',t[3]],['Tính chất vật lý',t[4]],['Ứng dụng',t[5]],['Lưu ý khi sử dụng',t[6]],['Khả năng tái chế',t[7]]],w=new Set(tk(q+' '+a));return S.map(r=>[tk(r[1]).filter(y=>w.has(y)).length,r]).sort((p,r)=>r[0]-p[0])[0][1]}
+function why(i,q,a){let t=T[i],S=i==7?t[1]:[['Tên gọi',t[0]+' ('+t[1]+')'],['Mã số','Mã nhận diện của '+t[1]+' là '+t[2]+'.'],['Cấu trúc hóa học',t[3]],['Tính chất vật lý',t[4]],['Ứng dụng',t[5]],['Lưu ý khi sử dụng',t[6]],['Khả năng tái chế',t[7]]],w=new Set(tk(q+' '+a)),x=S.map(r=>[tk(r[1]).filter(y=>w.has(y)).length,r]).sort((p,r)=>r[0]-p[0])[0][1];return `<b>${x[0]}:</b> ${x[1]}`}
+function nxt(){sfx('click');if(st.hp<=0||++st.k>=10)end();else ask()}
+function end(){stopTimer();let p=st.hp>0&&st.s>=8,i=st.i;if(p){let hb=$('#hp');if(hb)hb.style.width='0%';if(!done.includes(i)){done.push(i);save()}}head();story(p,i,()=>result(p,i))}
+function result(p,i){head();
+ v.innerHTML=`<div class="box" style="text-align:center"><div style="font-size:36px;color:var(--${p?'ok':'bad'})">${p?(i==7?'Boss Nhận diện nhựa an toàn đã bị hạ':'Vượt ải!'):'Chưa vượt ải'}</div><div>${p?st.s+'/10 · '+(i<7?'Mảnh bản đồ '+(i+1)+'/7':'Boss cuối đã mở'):'Đúng '+st.s+' câu · Đã hết 3 tim'}</div><div class="${p?'jump':''}" style="display:flex;justify-content:center;margin:16px">${spr(SP.girl,6)}</div>${p?'':`<button class="btn ghost" onclick="theory(${i})">Học lại</button><button class="btn" onclick="quiz(${i})">Thử lại</button>`}<button class="btn${p?'':' ghost'}" onclick="map()">Bản đồ</button></div>`}
 function boss(){let n=nextSet(8),it=shuf(IT[n]);st={it,hp:3,left:10};
  v.innerHTML=`<div class="arena"><div class="ah battle-boat" id="ah" style="left:4%">${boat(3.5)}</div><div class="at" id="tg">${spr(SP.bag,6,{k:'#8b2e4a'})}</div><div class="hp"><i id="hp" style="width:100%"></i></div></div>
- <div class="box"><div class="qh"><span>Kéo đồ vật vào đúng loại nhựa</span><button class="btn ghost exit-round" onclick="exitRound()">Thoát trận</button><span id="hr">${hearts(3)}</span></div><div class="tray">${it.map((x,j)=>`<div class="item" data-j="${j}">${x.n}</div>`).join('')}</div><div class="bins">${B.map((b,j)=>`<div class="bin" data-c="${j}" style="border-color:${COL[j]}"><div class="bin-label">${j+1} · ${b}</div><div class="bin-items"></div></div>`).join('')}</div><div id="bf" style="min-height:28px;margin-top:10px;color:var(--mut)"></div></div>`;
- document.querySelectorAll('.item').forEach(el=>el.onpointerdown=e=>{e.preventDefault();sfx('click');let g=el.cloneNode(true),hb=ev=>document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.bin');g.classList.add('drag');document.body.appendChild(g);el.style.opacity=.3;
+ <div class="box"><div class="qh"><span>Bấm 🔍 xem ký hiệu ở đáy, rồi kéo vào đúng loại nhựa</span><button class="btn ghost exit-round" onclick="exitRound()">Thoát trận</button><span id="hr">${hearts(3)}</span></div><div class="tray">${it.map((x,j)=>`<div class="item" data-j="${j}">${x.n}<span class="lens">🔍</span><div class="stp" hidden>▲ ${x.c+1} · ${B[x.c]}</div></div>`).join('')}</div><div class="bins">${B.map((b,j)=>`<div class="bin" data-c="${j}" style="border-color:${COL[j]}"><div class="bin-label">${j+1} · ${b}</div><div class="bin-items"></div></div>`).join('')}</div><div id="bf" style="min-height:28px;margin-top:10px;color:var(--mut)"></div></div>`;
+ document.querySelectorAll('.item').forEach(el=>el.onpointerdown=e=>{e.preventDefault();if(e.target.closest('.lens')){insp(el);return}if(!el.dataset.ins){$('#bf').textContent='Hãy bấm 🔍 để xem ký hiệu ở đáy vật phẩm trước khi phân loại!';sfx('bad');return}sfx('click');let g=el.cloneNode(true),hb=ev=>document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.bin');g.classList.add('drag');document.body.appendChild(g);el.style.opacity=.3;
   let mv=ev=>{g.style.left=ev.clientX-34+'px';g.style.top=ev.clientY-34+'px';let b=hb(ev);document.querySelectorAll('.bin').forEach(x=>x.classList.toggle('hov',x===b))};mv(e);
   let up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);g.remove();el.style.opacity=1;document.querySelectorAll('.bin').forEach(x=>x.classList.remove('hov'));let b=hb(ev);if(b)drop(el,+b.dataset.c)};
   addEventListener('pointermove',mv);addEventListener('pointerup',up)})}
-function drop(el,c){let x=st.it[+el.dataset.j],h=$('#ah');
- if(x.c==c){sfx('hit');st.left--;$('#bf').textContent='';$('#hp').style.width=st.left/10*100+'%';anim($('#tg'),'flash');h.style.left='50%';setTimeout(()=>h.style.left='4%',400);el.classList.add('placed');el.style.opacity=1;el.onpointerdown=null;el.removeAttribute('data-j');document.querySelector(`.bin[data-c="${c}"] .bin-items`).appendChild(el);if(!st.left)setTimeout(bossWin,600)}
- else{sfx('bad');st.hp--;anim(h,'shake');$('#hr').innerHTML=hearts(st.hp);$('#bf').textContent='Chưa đúng! Hãy thử lại.';if(!st.hp)setTimeout(bossLose,700)}}
-function exitRound(){if(confirm('Bạn có chắc muốn thoát trận? Tiến trình trong vòng hiện tại sẽ không được lưu lại.')){sfx('click');map()}}
-function bossLose(){sfx('bad');v.innerHTML=`<div class="box" style="text-align:center"><div style="font-size:36px;color:var(--bad)">Boss chưa gục</div><button class="btn" onclick="boss()">Thử lại</button><button class="btn ghost" onclick="map()">Bản đồ</button></div>`}
-function bossWin(){if(!done.includes(8))done.push(8);sfx('win');head();
+function drop(el,c){if(st.over)return;let x=st.it[+el.dataset.j],h=$('#ah');
+ if(x.c==c){sfx('hit');st.left--;$('#bf').textContent='Đúng! '+x.n+' mang ký hiệu ▲'+(c+1)+' · '+B[c]+'.';$('#hp').style.width=st.left/10*100+'%';anim($('#tg'),'flash');h.style.left='50%';setTimeout(()=>h.style.left='4%',400);el.classList.add('placed');el.style.opacity=1;el.onpointerdown=null;el.removeAttribute('data-j');document.querySelector(`.bin[data-c="${c}"] .bin-items`).appendChild(el);if(!st.left){st.over=1;setTimeout(bossWin,600)}}
+ else{sfx('bad');st.hp--;anim(h,'shake');$('#hr').innerHTML=hearts(st.hp);$('#bf').textContent='Chưa đúng! Ký hiệu ở đáy là ▲'+(x.c+1)+' · '+B[x.c]+', nên '+x.n+' thuộc nhóm '+(x.c+1)+'. Hãy thử lại.';if(!st.hp){st.over=1;setTimeout(bossLose,700)}}}
+function insp(el){el.dataset.ins=1;el.querySelector('.stp').hidden=false;sfx('click')}
+function exitRound(){sConf('Bạn có chắc muốn thoát trận? Tiến trình trong vòng hiện tại sẽ không được lưu lại.',()=>{sfx('click');map()})}
+function bossLose(){story(false,8,()=>{v.innerHTML=`<div class="box" style="text-align:center"><div style="font-size:36px;color:var(--bad)">Boss chưa gục</div><button class="btn" onclick="boss()">Thử lại</button><button class="btn ghost" onclick="map()">Bản đồ</button></div>`})}
+function bossWin(){if(!done.includes(8))done.push(8);head();story(true,8,bossWin2)}
+function bossWin2(){head();
  v.innerHTML=`<div class="box" style="text-align:center"><div style="font-size:36px;color:var(--ok)">Boss cuối đã bị hạ!</div><div style="margin:10px">Lối tới kho báu đã mở. Rương trên bản đồ đang phát sáng.</div><button class="btn" onclick="map()">Về bản đồ</button></div>`}
-const SUM=[['Trong suốt, nhẹ, chống thấm khí','Chai nước, sợi polyester','Không đựng nước nóng; bỏ khi trầy xước','Phổ biến và hiệu quả nhất'],
-['Cứng, dai, chịu hóa chất','Chai sữa, dầu gội, can','Không dùng lại chai hóa chất đựng đồ ăn uống','Dễ thu gom và tái chế'],
-['Bền thời tiết, khó cháy, chứa clo','Ống nước, khung cửa, dây cáp','Không đốt (sinh khí HCl, dioxin)','Khó tái chế; lẫn vào PET làm hỏng mẻ'],
-['Mềm, dẻo, chống ẩm; chịu nhiệt thấp','Túi ni-lông, màng bọc','Không dùng cho đồ nóng, lò vi sóng; không xả ra sông biển','Cần sạch, khô, đưa đến điểm thu gom riêng'],
-['Nhẹ, cứng, chịu nhiệt đến 160–170 °C','Hộp thức ăn, nắp chai, ống hút','Chỉ cho vào lò vi sóng khi nhãn cho phép','Tái chế được, ngày càng được thu gom'],
+const SUM=[['Trong suốt, nhẹ, chống thấm khí','Chai nước, sợi polyester','Không đựng nước nóng; bỏ khi trầy xước','Tái chế được ở một số hệ thống; kiểm tra thu gom địa phương'],
+['Cứng, dai, chịu hóa chất','Chai sữa, dầu gội, can','Không dùng lại chai hóa chất đựng đồ ăn uống','Tái chế được ở một số hệ thống; kiểm tra thu gom địa phương'],
+['Bền thời tiết, khó cháy, chứa clo','Ống nước, khung cửa, dây cáp','Không đốt (sinh khí HCl và khói độc)','Khó tái chế; lẫn vào PET làm hỏng mẻ'],
+['Mềm, dẻo, chống ẩm; chịu nhiệt thấp','Túi ni-lông, màng bọc','Chỉ dùng trong lò vi sóng khi nhãn cho phép; không xả ra sông biển','Cần sạch, khô, đưa đến điểm thu gom riêng'],
+['Nhẹ, cứng, nóng chảy khoảng 160–170 °C','Hộp thức ăn, nắp chai, ống hút','Chỉ cho vào lò vi sóng khi nhãn cho phép','Ngày càng được thu gom, tái chế thành chậu, khay, linh kiện ô tô'],
 ['Cứng, giòn, nhẹ; dạng xốp cách nhiệt','Hộp xốp, ly xốp, dao muỗng','Không đựng đồ nóng, nhiều dầu mỡ','Rất khó tái chế'],
 ['Rất đa dạng (PC, PLA, ABS, nylon...)','Bình PC, đĩa CD, ly PLA','PC cũ: ưu tiên BPA-free','Rất khó tái chế; PLA cần ủ công nghiệp']];
 const summary=()=>`<h3 style="color:#ffe08a;margin:6px 0">7 loại nhựa cần nhớ</h3><div class="sg">${SUM.map((x,j)=>`<div class="sc" style="border-color:${COL[j]}"><h3 style="color:${COL[j]}">${j+1} · ${B[j]}</h3><p><b>Đặc điểm:</b> ${x[0]}</p><p><b>Dùng làm:</b> ${x[1]}</p><p><b>Lưu ý:</b> ${x[2]}</p><p><b>Tái chế:</b> ${x[3]}</p></div>`).join('')}</div>
 <h3 style="color:#ffe08a;margin:14px 0 6px">Đọc nhãn nhựa</h3><div class="rs"><ul><li>Số 1–7 là mã nhận diện loại nhựa, không phải mức độ an toàn.</li><li>Luôn đọc cả mã, biểu tượng và hướng dẫn trên nhãn.</li><li>Chỉ cho vào lò vi sóng khi có nhãn microwave-safe; ký hiệu ly–nĩa là vật liệu phù hợp tiếp xúc thực phẩm.</li><li>Ngừng dùng khi nứt, trầy sâu, biến dạng, đổi màu hoặc có mùi lạ.</li></ul></div>
 <h3 style="color:#ffe08a;margin:14px 0 6px">Quy tắc 3R</h3><div class="sg"><div class="sc" style="border-color:#06d6a0"><h3>Reduce</h3><p>Giảm mua và từ chối đồ nhựa không cần thiết.</p></div><div class="sc" style="border-color:#4cc9f0"><h3>Reuse</h3><p>Tái sử dụng đồ đúng mục đích và còn nguyên vẹn.</p></div><div class="sc" style="border-color:#c77dff"><h3>Recycle</h3><p>Phân loại, làm sạch và đưa đến nơi thu gom phù hợp.</p></div></div>
-<div style="text-align:center;font-size:1.2em;margin:16px 0 6px">Biển xanh trở lại nhờ Bảo Ngân, Hữu Nghĩa, Duy Nam 12CT.</div>
-<div style="text-align:center"><button class="btn" onclick="map()">Bản đồ</button><button class="btn ghost" onclick="if(confirm('Chơi lại từ đầu?')){done=[];pos=0;used={};map()}">Chơi lại</button></div>`;
+<div style="text-align:center"><button class="btn" onclick="map()">Bản đồ</button><button class="btn ghost" onclick="sConf('Chơi lại từ đầu?',newGame)">Chơi lại</button></div>`;
 const at=(f,ms)=>tt.push(setTimeout(f,ms));
-function treasure(){sfx('click');hold=true;mode='win';head();
- v.innerHTML=`<div class="box rd" style="text-align:center;position:relative;overflow:hidden"><div class="rays" id="ry" style="opacity:0"></div><div class="treasure-stage"><div class="chest-glow"></div><div class="treasure-chest"><div class="chest-lid"></div><div class="chest-base"></div></div></div><div id="t1" class="tr" style="font-size:30px">Kho báu bạn nhận được chính là...</div><div id="t2" class="tr big">KIẾN THỨC</div><div id="t3" class="tr d" style="text-align:left">${summary()}</div><button class="btn ghost" id="sk" onclick="clearTT();reveal()">Bỏ qua</button></div>`;
+/* ---- hoạt cảnh ngắn sau mỗi ải: thắng thì cô bé hạ quái vật, thua thì quái vật thắng ---- */
+let storyNext=null;
+function debris(el,box){let r=el.getBoundingClientRect(),b=box.getBoundingClientRect(),x=r.left-b.left+r.width/2,y=r.top-b.top+r.height/2,cols=['#4cc9f0','#f4f4f8','#ffd166','#ef476f','#06d6a0','#c77dff'];
+ for(let k=0;k<18;k++){let d=document.createElement('i');d.className='db';d.style.cssText=`left:${x}px;top:${y}px;background:${cols[k%6]};--dx:${(Math.random()-.5)*320}px;--dy:${-30-Math.random()*170}px`;box.appendChild(d)}}
+function fin(){clearTT();killBus();stopFx();let n=storyNext;storyNext=null;if(n)n()}
+function skipStory(){sfx('click');fin()}
+function story(win,i,next){
+ stopFx();clearTT();killBus();stopTimer();storyNext=next;
+ const big=innerWidth>=900,bz=big?8:6,ms=big?9:(innerWidth<420?6:7),
+ c1=`${MN[i]} chặn đường!`,
+ c2=win?(i<7?`Cô bé đã đánh bại ${MN[i]}! Nhận mảnh bản đồ ${i+1}/7.`:i==7?'Boss nhỏ đã bị hạ! Cô bé đã biết cách đọc nhãn nhựa.':'Boss cuối gục ngã! Đường tới kho báu đã mở.'):`${MN[i]} đã thắng cô bé... Hãy học lại rồi quay lại nhé!`,
+ prize=i<7?'🗺️':i==7?'🏷️':spr(SP.chest,5);
+ v.innerHTML=`<div class="cine"><div class="scn ${win?'dawn':'dusk'}" id="scn">${win?'<div class="sun rise"></div>':`<div class="mn"></div>${stars(30)}`}<div class="sea2">${wvs(5)}</div><div class="sb" id="sb" style="left:-22%"><div id="sbj">${boat(bz)}</div><div class="wl"><div class="wv"></div></div></div><div class="sm" id="sm"><div class="smi">${mon(i,ms)}</div></div>${win?`<div class="mp" id="mp">${prize}</div>`:'<div class="lau" id="lau">HA HA HA!</div>'}<div class="dk" id="dk"></div><div class="fl${win?'':' red'}" id="fl"></div><div class="scap" id="scap">${c1}</div></div><div class="lb t"></div><div class="lb b"></div><button class="btn ghost skip" onclick="skipStory()">Bỏ qua »</button></div>`;
+ const sb=$('#sb'),sm=$('#sm'),sc=$('#scn'),cap=$('#scap'),bus=scBus(),
+ flash=()=>{let f=$('#fl');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
+ at(()=>{sb.style.left='22%'},60);
+ at(()=>{let W=sc.clientWidth,bw=sb.offsetWidth,mw=sm.offsetWidth;
+  if(win){let ml=W-W*.14-mw;sb.style.transition='left .45s ease-in';sb.style.left=((ml-bw/2+14)/W*100)+'%'}
+  else{let bl=W*.22+bw/2;sm.style.right=(W-(bl-14+mw*.125+mw))+'px';sm.style.transform='scale(1.25)'}},1000);
+ at(()=>{flash();sfx('hit');
+  if(win){sm.classList.add('die');debris(sm,sc)}
+  else{sb.style.transition='left .6s ease-out,bottom 1.6s ease-in,transform 1.6s ease-in,opacity 1.6s';sb.style.left='13%';sb.style.bottom='calc(45% - 110px)';sb.style.transform='translateX(-50%) rotate(-70deg)';sb.style.opacity='.2';anim($('#sbj'),'shake')}},1450);
+ at(()=>{cap.textContent=c2;cap.className='scap '+(win?'w':'l');
+  if(win){sb.style.transition='left .8s ease-out';sb.style.left='40%';anim($('#sbj'),'jump');$('#mp').classList.add('on');fan(bus);cheer(bus);fire()}
+  else{$('#dk').classList.add('on');sm.style.transform='scale(1.6)';sm.classList.add('mad');$('#lau').classList.add('on');sad(bus)}},1750);
+ at(fin,5300)}
+
+function treasure(){stopSea();sfx('click');hold=true;mode='win';head();
+ v.innerHTML=`<div class="box" style="text-align:center;position:relative;overflow:hidden"><div class="rays" id="ry" style="opacity:0"></div><div class="treasure-stage"><div class="chest-glow"></div><div class="treasure-chest"><div class="chest-lid"></div><div class="chest-base"></div></div></div><div id="t1" class="tr" style="font-size:30px">Kho báu bạn nhận được chính là...</div><div id="t2" class="tr big">KIẾN THỨC</div><div id="t3" class="tr d" style="text-align:left">${summary()}</div><button class="btn ghost" id="sk" onclick="clearTT();reveal()">Bỏ qua</button></div>`;
  suspense();at(()=>$('#t1').classList.add('on'),1500);at(reveal,6300)}
 function reveal(){clearTT();$('#ry').style.opacity=1;$('#t1').classList.add('on');$('#t2').classList.add('on');$('#sk').hidden=true;
  hold=false;bt=0;try{ens();nt=AC.currentTime+.1;mStart()}catch(e){}fan();cheer();fire();
  at(()=>{let e=$('#t3');e.classList.remove('d');setTimeout(()=>e.classList.add('on'),30)},2800)}
+
+/* ===== BẢN ĐỒ CHÍNH: LÁI THUYỀN TỰ DO (chỉ WASD) – quái vật canh đảo, rác đỏ quanh đảo, 5 máu ===== */
+const VW=384,VH=216,OWW=1280,OWH=800,sCl=(q,a,b)=>Math.max(a,Math.min(b,q)),
+OC=['#4cc9f0','#ffd166','#ef476f','#06d6a0','#c77dff','#ff9f1c','#adb5bd','#ffe08a','#f4f4f8'],
+OP=PT.map(a=>[80+a[0]/100*(OWW-160),80+a[1]/100*(OWH-160)]),CHP=[1043,131],OLOCK=true,RED={g:'#ff2a2a',n:'#8a0e0e',r:'#ff9a9a'};
+const mc=(m,o={})=>{let c=document.createElement('canvas');c.width=m[0].length;c.height=m.length;let x=c.getContext('2d');m.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!='.'){x.fillStyle=o[ch]||P[ch];x.fillRect(i,j,1,1)}}));return c};
+const heroC=()=>{let c=document.createElement('canvas');c.width=14;c.height=18;let x=c.getContext('2d');x.drawImage(mc(SP.boat),0,9);x.drawImage(mc(SP.girl),2,4);return c};
+/* sprite có viền đậm 1 điểm ảnh => nhìn dày, chắc hơn */
+const mo=(m,o={})=>{let c=document.createElement('canvas');c.width=m[0].length+2;c.height=m.length+2;let x=c.getContext('2d');x.fillStyle='#0b0418';m.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!='.')for(let a=0;a<3;a++)for(let b=0;b<3;b++)x.fillRect(i+a,j+b,1,1)}));m.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!='.'){x.fillStyle=o[ch]||P[ch];x.fillRect(i+1,j+1,1,1)}}));return c};
+const gray=c=>{let n=document.createElement('canvas');n.width=c.width;n.height=c.height;let x=n.getContext('2d');x.drawImage(c,0,0);let d=x.getImageData(0,0,n.width,n.height),a=d.data;for(let i=0;i<a.length;i+=4){let l=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)*.55;a[i]=a[i+1]=a[i+2]=l}x.putImageData(d,0,0);return n};
+const MON=[0,1,2,3,4,5,6].map(i=>mo(MS[i])).concat([mo(SP.bag),mo(SP.bag,{k:'#8b2e4a'})]),MONG=MON.map(gray),RT=mc(SP.trash,RED);
+const HRT=mo(SP.heart),SKT=[0,1,2,3,4,4,5,5,6,6,7].map(i=>SP.shark[i]),FISH=mc(["d.bbb.","ddbbbb","d.bbb."],{b:"#ffd84d",d:"#ffc21a"}),OCA=["...rrrrrr...","..rrrrrrrr..",".rrrrrrrrrr.",".rrwerrwerr.",".rrrrrrrrrr.",".rrrrrrrrrr.","..rrrrrrrr..","r.rr.rr.rr.r","r.r..rr..r.r",".r.r.rr.r.r.","...r....r..."],OCB=["...rrrrrr...","..rrrrrrrr..",".rrrrrrrrrr.",".rrwerrwerr.",".rrrrrrrrrr.",".rrrrrrrrrr.","..rrrrrrrr..",".rr.rrrr.rr.","r..r.rr.r..r","r.r..rr..r.r",".r..r..r..r."],OCT=[OCA,OCB].map(m=>mo(m,{r:"#ff7ac8"}));
+const hearts5=n=>`<span style="display:flex;gap:4px">${[0,1,2,3,4].map(i=>spr(SP.heart,4,i<n?{}:{r:'#4a4f57'})).join('')}</span>`;
+Object.assign(S,{ok:[[659,.07],[988,.07],[1319,.14]],bad:[[330,.08],[220,.1],[150,.2]],click:[[800,.04],[1000,.05]],hit:[[400,.05],[220,.1]],chest:[[523,.08],[659,.08],[784,.08],[1047,.1],[1568,.3]],shark:[[180,.1],[120,.15],[90,.25]],bump:[[150,.07],[110,.1]],whirl:[[300,.06],[380,.06],[300,.06]],sonar:[[740,.16],[1110,.5]],alert:[[760,.06],[540,.06],[760,.06],[540,.1]]});
+const ROCK=["..nnnn..",".nggggn.","nggjggjn","nggggggn",".nnnnnn."],RK=mc(ROCK),SHK=mo(SKT);
+let G=null,fl={},HP=5,hf=[0,0,0,0,0],hk=[0,0,0,0,0],FG=new Uint8Array(2560),FGC=(()=>{let c=document.createElement('canvas');c.width=64;c.height=40;return c})(),OBS=null,hintN=0;const SK={},SKM={ArrowUp:'U',w:'U',W:'U',ArrowDown:'D',s:'D',S:'D',ArrowLeft:'L',a:'L',A:'L',ArrowRight:'R',d:'R',D:'R'};
+addEventListener('keydown',e=>{let k=SKM[e.key];if(k&&G){e.preventDefault();SK[k]=1}});addEventListener('keyup',e=>{let k=SKM[e.key];if(k)SK[k]=0});addEventListener('blur',()=>{for(let k in SK)SK[k]=0});
+const sMsg=(s,t=1.8)=>{if(G)G.msg={s,t}},unl=j=>!OLOCK||j<=cur()||done.includes(j),sHud=()=>{if(G&&$('#sH'))$('#sH').innerHTML=hearts5(HP)};
+/* hộp xác nhận trong trang (confirm() của trình duyệt có thể bị chặn nên không bấm được) */
+function sConf(msg,yes){let d=document.createElement('div');d.className='cf';d.innerHTML=`<div>${msg}<br><button class="btn" id="cy">Có</button><button class="btn ghost" id="cn">Không</button></div>`;document.body.appendChild(d);$('#cy').onclick=()=>{d.remove();yes()};$('#cn').onclick=()=>d.remove()}
+function mkObs(){let sp=OP.map(([X,Y])=>{let ex=OWW/2-X,ey=OWH/2-Y,d=Math.hypot(ex,ey)||1;return[X+ex/d*110,Y+ey/d*110]}),pts=[...OP.map(p=>[...p,115]),[...CHP,90],...sp.map(p=>[...p,70])],o={rocks:[],wh:[],sh:[],hc:[],fi:[],oc:[]},R=(a,b)=>a+Math.random()*(b-a);
+ const ok=(x,y,r,e=50)=>x>60&&y>60&&x<OWW-60&&y<OWH-60&&pts.every(([a,b,q])=>Math.hypot(x-a,y-b)>q+r)&&[...o.rocks,...o.wh].every(q=>Math.hypot(x-q.x,y-q.y)>q.r+r+e);
+ const far=(x,y,m0,m1)=>sp.every(([a,b],j)=>Math.hypot(x-a,y-b)>(j==0?m0:m1));for(let n=0,k=0;n<9&&k<8000;k++){let x=R(60,OWW-60),y=R(60,OWH-60);if(ok(x,y,12)&&(n>=5||(far(x,y,320,210)&&o.rocks.every(q=>Math.hypot(x-q.x,y-q.y)>200)))){o.rocks.push({x,y,r:12});n++}}
+ for(let n=0,k=0;n<6&&k<900;k++){let x=R(60,OWW-60),y=R(60,OWH-60);if(ok(x,y,30)){o.wh.push({x,y,r:30});n++}}
+ for(let n=0,k=0;n<0&&k<1500;k++){let ax=Math.random()<.5?0:1,amp=R(90,140),cx=R(100,OWW-100),cy=R(100,OWH-100);if([-1,-.5,0,.5,1].every(u=>{let px=cx+(ax?0:u*amp),py=cy+(ax?u*amp:0);return ok(px,py,16,30)&&pts.every(([a,b,q])=>Math.hypot(px-a,py-b)>q*.75+18)})){o.sh.push({cx,cy,ax,amp,sp:R(.45,.7),ph:R(0,6)});n++}}
+ for(let k=0;k<5;k++){let r=o.rocks[k],a=R(0,6.28);o.hc.push({x:sCl(r.x+Math.cos(a)*32,30,OWW-30),y:sCl(r.y+Math.sin(a)*32,30,OWH-30)})}for(let s=0;s<6;s++){let cx=R(100,OWW-100),cy=R(100,OWH-100),bx=(Math.random()<.5?-1:1)*R(18,32);for(let k=0;k<5;k++)o.fi.push({x:cx+R(-18,18),y:cy+R(-12,12),vx:bx,vy:0,bx})}for(let n=0,k=0;n<6&&k<6000;k++){let j=1+Math.floor(R(0,8)),a=R(0,6.283),d=R(135,175),x=OP[j][0]+Math.cos(a)*d,y=OP[j][1]+Math.sin(a)*d;if(ok(x,y,16,40)&&far(x,y,260,180)&&Math.hypot(x-CHP[0],y-CHP[1])>200&&o.hc.every(h=>Math.hypot(x-h.x,y-h.y)>170)&&o.oc.every(q=>Math.hypot(x-q.x,y-q.y)>180)){o.oc.push({x,y});n++}}
+return o}
+function newGame(){done=[];pos=0;used={};fl={};HP=5;hf=[0,0,0,0,0];hk=[0,0,0,0,0];FG.fill(0);FGC.getContext('2d').clearRect(0,0,64,40);OBS=null;hintN=0;sfx('click');map()}
+function gameOver(){G=null;head();v.innerHTML=`<div class="box" style="text-align:center"><div style="font-size:36px;color:var(--bad)">Thuyền đã chìm – bạn thua cuộc</div><div style="margin:8px 0">Bạn đã mất hết 5 tim. Hành trình sẽ bắt đầu lại từ đầu.</div><button class="btn" onclick="newGame()">Chơi lại từ đầu</button></div>`;sad()}
+const wat=(x,t,cx,cy,c1,c2)=>{x.fillStyle=c1;x.fillRect(0,0,VW,VH);x.fillStyle=c2;for(let gy=Math.floor(cy/32);gy<=(cy+VH)/32;gy++)for(let gx=Math.floor(cx/48);gx<=(cx+VW)/48;gx++){let h=Math.abs(gx*73+gy*151)%7;x.fillRect(gx*48-cx+h*5+Math.floor(Math.sin(t*1.5+h)*3),gy*32-cy+h%3*8,10,2)}};
+const ring=j=>{let [X,Y]=OP[j],a0=Math.atan2(OWH/2-Y,OWW/2-X),o=[];for(let k=0;k<18;k++){let a=a0+.55+k*(6.283-1.1)/17;o.push({x:X+Math.cos(a)*58,y:Y+Math.sin(a)*58,ph:k})}return o};
+const spawn=()=>{let [X,Y]=OP[Math.min(pos,8)],ex=OWW/2-X,ey=OWH/2-Y,d=Math.hypot(ex,ey)||1;return[X+ex/d*110,Y+ey/d*110]};
+function map(){stopFx();clearTT();killBus();stopTimer();stopSea();hold=false;mode='sea';head();G=null;for(let k in SK)SK[k]=0;
+ v.innerHTML=`<div id="sl"><div class="qh" style="margin-bottom:6px"><span id="sH"></span><span id="sT" class="qm"></span><span class="qm">WASD lái · rương ẩn chứa 1 tim</span></div><div class="sw" style="position:relative;width:min(100%,calc((100dvh - 110px)*1.7778));margin:auto"><canvas id="scv" class="px" width="${VW}" height="${VH}" style="width:100%;border:4px solid #7c3aed;background:#000"></canvas><div class="vpad"><div class="dp"><button data-s="U" style="grid-area:1/2">↑</button><button data-s="L" style="grid-area:2/1">←</button><button data-s="R" style="grid-area:2/3">→</button><button data-s="D" style="grid-area:3/2">↓</button></div></div></div></div>`;
+ $('#sl').oncontextmenu=e=>e.preventDefault();
+ document.querySelectorAll('#sl [data-s]').forEach(b=>{let k=b.dataset.s;b.onpointerdown=e=>{e.preventDefault();SK[k]=1;unlock()};['pointerup','pointerleave','pointercancel'].forEach(t=>b['on'+t]=()=>SK[k]=0)});
+ if(!OBS)OBS=mkObs();let c=cur(),[X,Y]=spawn(),fa={};for(let j=0;j<9;j++)if(done.includes(j)&&!fl[j]){fa[j]=0;fl[j]=1}
+ G={state:'play',t:0,x:X,y:Y,vx:0,vy:0,dir:[1,0],cd:1.2,inv:0,bc:0,sc:0,hint:hintN?0:8,sh:OBS.sh.map(s=>({...s,p:s.ph,x:s.cx,y:s.cy,dr:1})),hs:OBS.hc.map((h,k)=>({x:h.x+45,y:h.y,vx:0,vy:0,al:0,ph:k*2.1,dr:1})),oc:(OBS.oc||[]).map(o=>({hx:o.x,hy:o.y,x:o.x,y:o.y,vx:0,vy:0,al:0,ph:Math.random()*6})),msg:null,fx:[],wk:0,fa,rings:OP.map((_,j)=>ring(j)),last:performance.now(),hero:heroC(),chest:mc(SP.chest)};
+ $('#sT').textContent=c<9?'Ải tiếp theo: '+N[c]:'Hãy mở rương kho báu';hintN=1;sHud();requestAnimationFrame(sLoop)}
+function sLoop(now){let c=$('#scv');if(!G||!c||!c.isConnected){G=null;return}let g=G,dt=Math.min(.05,(now-g.last)/1000);g.last=now;oUpd(dt);if(G!==g)return;oDraw(c.getContext('2d'));requestAnimationFrame(sLoop)}
+function oHurt(px,py,sn='bad'){let g=G;if(g.inv>0)return;g.inv=1.5;HP--;sfx(sn);let d=Math.hypot(g.x-px,g.y-py)||1;g.vx=(g.x-px)/d*150;g.vy=(g.y-py)/d*150;
+ for(let k=0;k<5;k++)g.fx.push({x:g.x,y:g.y,vx:Math.random()*80-40,vy:Math.random()*80-40,t:.5,c:'#ff2a2a'});
+ if(HP<=0){gameOver();return}sHud()}
+function oUpd(dt){let g=G,c=cur();g.t+=dt;g.cd-=dt;g.inv-=dt;g.hint-=dt;for(let j in g.fa)g.fa[j]=Math.min(1,g.fa[j]+dt*1.1);
+ if(g.msg&&(g.msg.t-=dt)<=0)g.msg=null;g.fx=g.fx.filter(f=>(f.x+=f.vx*dt,f.y+=f.vy*dt,f.t-=dt)>0);
+ let dx=(SK.R?1:0)-(SK.L?1:0),dy=(SK.D?1:0)-(SK.U?1:0),L=Math.hypot(dx,dy);if(L){dx/=L;dy/=L;g.dir=[dx,dy]}
+ let k=1-Math.exp(-dt*7);g.vx+=(dx*78-g.vx)*k;g.vy+=(dy*78-g.vy)*k;g.x=sCl(g.x+g.vx*dt,10,OWW-10);g.y=sCl(g.y+g.vy*dt,12,OWH-10);
+ for(let j=0;j<9;j++){let [X,Y]=OP[j],ex=g.x-X,ey=g.y-Y,d=Math.hypot(ex,ey)||1;if(d<37){g.x=X+ex/d*37;g.y=Y+ey/d*37}
+  if(d<75)g.rings[j].forEach(r=>{if(Math.hypot(g.x-r.x,g.y-r.y)<13)oHurt(r.x,r.y)});
+  if(d<45&&g.cd<=0){if(unl(j)){G=null;pos=j;sfx('click');j==8?boss():theory(j);return}g.cd=1.6;sfx('bad');sMsg('Hãy vượt ải '+N[c]+' trước.')}}
+ if(Math.hypot(g.x-CHP[0],g.y-CHP[1])<46&&g.cd<=0){if(done.includes(8)){G=null;treasure();return}g.cd=1.6;sfx('bad');sMsg('Hãy hạ Boss cuối để mở rương.')}
+ let o=OBS;g.sc-=dt;g.bc-=dt;
+ {let gx=Math.floor(g.x/20),gy=Math.floor(g.y/20),c2=FGC.getContext('2d');c2.fillStyle='#2a6fb0';for(let a=-7;a<=7;a++)for(let b=-7;b<=7;b++){let X=gx+a,Y=gy+b;if(a*a+b*b<=50&&X>=0&&Y>=0&&X<64&&Y<40&&!FG[Y*64+X]){FG[Y*64+X]=1;c2.fillRect(X,Y,1,1)}}}
+ o.fi.forEach(f=>{let d=Math.hypot(f.x-g.x,f.y-g.y)||1;if(d<55){f.vx=(f.x-g.x)/d*95;f.vy=(f.y-g.y)/d*95}else{f.vx+=(f.bx-f.vx)*dt;f.vy*=1-dt*2}f.x+=f.vx*dt;f.y=sCl(f.y+f.vy*dt,10,OWH-10);if(f.x>OWW+10)f.x=-10;if(f.x<-10)f.x=OWW+10;
+  OP.concat([CHP]).forEach(([X,Y],i)=>{let r=i<9?44:58,ex=f.x-X,ey=f.y-Y,d=Math.hypot(ex,ey)||1;if(d<r){f.x=X+ex/d*r;f.y=Y+ey/d*r;let dt2=f.vx*ex/d+f.vy*ey/d;if(dt2<0){f.vx-=2*dt2*ex/d;f.vy-=2*dt2*ey/d}}})});
+ o.wh.forEach(w=>{let ex=w.x-g.x,ey=w.y-g.y,d=Math.hypot(ex,ey)||1;if(d<w.r+16){let q=1-d/(w.r+16);g.x+=(-ey/d*95)*q*dt*2.4;g.y+=(ex/d*95)*q*dt*2.4;if(g.sc<=0){g.sc=.45;sfx('whirl')}}});
+ o.rocks.forEach(r=>{let ex=g.x-r.x,ey=g.y-r.y,d=Math.hypot(ex,ey)||1,q=r.r+7;if(d<q){g.x=r.x+ex/d*q;g.y=r.y+ey/d*q;if(g.bc<=0){g.bc=.4;sfx('bump');for(let i=0;i<6;i++)g.fx.push({x:g.x,y:g.y,vx:Math.random()*70-35,vy:-Math.random()*50,t:.5,c:'#ffffffcc'})}}});
+ g.sh.forEach(s=>{s.p+=dt*s.sp;let u=Math.sin(s.p)*s.amp;s.dr=Math.cos(s.p)>=0?1:-1;let bx=s.cx+(s.ax?0:u),by=s.cy+(s.ax?u:0),dd=Math.hypot(g.x-bx-(s.ox||0),g.y-by-(s.oy||0))||1;
+  if(dd<105&&g.inv<=0){if(!s.al)sfx('alert');s.al=1;s.ox=sCl((s.ox||0)+(g.x-bx-(s.ox||0))/dd*45*dt,-48,48);s.oy=sCl((s.oy||0)+(g.y-by-(s.oy||0))/dd*45*dt,-48,48)}else{s.al=0;s.ox=(s.ox||0)*(1-dt*.9);s.oy=(s.oy||0)*(1-dt*.9)}
+  s.x=bx+s.ox;s.y=by+s.oy;if(Math.hypot(g.x-s.x,g.y-s.y)<19)oHurt(s.x,s.y,'shark')});
+ o.hc.forEach((h,k)=>{if(hf[k]||Math.hypot(g.x-h.x,g.y-h.y)>16)return;if(HP<5){hf[k]=1;HP++;sHud();sfx('chest');sMsg('Tìm thấy rương ẩn! +1 tim',2.4);for(let i=0;i<10;i++)g.fx.push({x:h.x,y:h.y,vx:Math.random()*90-45,vy:Math.random()*90-45,t:.7,c:'#ffe08a'})}else if(g.cd<=0){g.cd=2.5;sMsg('Tim đang đầy – quay lại rương này khi cần hồi tim.',2.4)}});
+ g.hs.forEach((s,k)=>{if(hf[k]){s.gone=1;return}let h=o.hc[k],dp=Math.hypot(g.x-h.x,g.y-h.y),tx,ty,sp;
+  if(dp<135||(s.al&&dp<240)){if(!s.al){sfx('alert');sMsg('Cá mập canh rương! Chạy đi!',1.6)}s.al=1;tx=g.x;ty=g.y;sp=64}else{s.al=0;s.ph+=dt*.8;tx=h.x+Math.cos(s.ph)*42;ty=h.y+Math.sin(s.ph)*30;sp=34}
+  let ex=tx-s.x,ey=ty-s.y,d=Math.hypot(ex,ey)||1,q=Math.min(1,dt*3);s.vx+=(ex/d*sp-s.vx)*q;s.vy+=(ey/d*sp-s.vy)*q;s.x=sCl(s.x+s.vx*dt,10,OWW-10);s.y=sCl(s.y+s.vy*dt,10,OWH-10);
+  OP.concat([CHP]).forEach(([X,Y],i)=>{let r=i<9?44:58,ax=s.x-X,ay=s.y-Y,dd=Math.hypot(ax,ay)||1;if(dd<r){s.x=X+ax/dd*r;s.y=Y+ay/dd*r}});
+  if(Math.abs(s.vx)>4)s.dr=s.vx<0?-1:1;
+  if(Math.hypot(g.x-s.x,g.y-s.y)<19)oHurt(s.x,s.y,'shark')});
+ g.oc.forEach(s=>{let dp=Math.hypot(g.x-s.x,g.y-s.y),dh=Math.hypot(s.hx-s.x,s.hy-s.y),tx,ty,sp;
+  if((dp<115&&dh<230)||(s.al&&dp<175&&dh<260)){if(!s.al&&!g.omsg){g.omsg=1;sMsg('Bạch tuộc! Tránh xa xúc tu!',1.8)}if(!s.al)sfx('alert');s.al=1;tx=g.x;ty=g.y;sp=68}
+  else{s.al=0;s.ph+=dt*.7;tx=s.hx+Math.cos(s.ph)*26;ty=s.hy+Math.sin(s.ph*1.3)*18;sp=dh>40?55:22}
+  let ex=tx-s.x,ey=ty-s.y,d=Math.hypot(ex,ey)||1,q=Math.min(1,dt*3);s.vx+=(ex/d*sp-s.vx)*q;s.vy+=(ey/d*sp-s.vy)*q;s.x=sCl(s.x+s.vx*dt,10,OWW-10);s.y=sCl(s.y+s.vy*dt,10,OWH-10);
+  OP.concat([CHP]).forEach(([X,Y],i)=>{let r=i<9?44:58,ax=s.x-X,ay=s.y-Y,dd=Math.hypot(ax,ay)||1;if(dd<r){s.x=X+ax/dd*r;s.y=Y+ay/dd*r}});
+  if(Math.hypot(g.x-s.x,g.y-s.y)<21)oHurt(s.x,s.y,'shark')});
+ g.wk-=dt;if(g.wk<=0&&Math.hypot(g.vx,g.vy)>15){g.wk=.16;g.fx.push({x:g.x-g.dir[0]*8,y:g.y-g.dir[1]*8+6,vx:-g.vx*.2,vy:-g.vy*.2,t:.4,c:'#ffffff66'})}}
+function oDraw(x){let g=G,c=cur(),cx=Math.round(sCl(g.x-VW/2,0,OWW-VW)),cy=Math.round(sCl(g.y-VH/2,0,OWH-VH));x.imageSmoothingEnabled=false;wat(x,g.t,cx,cy,'#1a5a9a','#2373b8');
+ x.strokeStyle='#0a2040';x.lineWidth=8;x.strokeRect(-cx,-cy,OWW,OWH);
+ const disc=(X,Y,r,col)=>{x.fillStyle=col;for(let dy=-r;dy<=r;dy+=2){let w=Math.floor(Math.sqrt(r*r-dy*dy)/2)*2;x.fillRect(Math.round(X-cx)-w,Math.round(Y-cy)+dy,w*2,2)}},
+ tx=(s,X,Y,col,z=12)=>{x.font=z+'px VT323,monospace';x.textAlign='center';x.fillStyle='#000';x.fillText(s,X+1,Y+1);x.fillStyle=col;x.fillText(s,X,Y)},bl=Math.floor(g.t*2.5)%2;
+ OP.forEach(([X,Y],j)=>{let lk=!unl(j)&&j>c,dn=done.includes(j);disc(X,Y,34,lk?'#ffffff12':'#ffffff26');if(!lk){disc(X,Y,30,'#e8d9a0');disc(X,Y,22,OC[j])}
+  g.rings[j].forEach(r=>x.drawImage(RT,Math.round(r.x-cx)-6,Math.round(r.y-cy-3+Math.sin(g.t*2+r.ph)*1.5)-3));
+  let m=lk?MONG[j]:MON[j],p=dn?(g.fa[j]==null?1:g.fa[j]):0;x.save();x.translate(Math.round(X-cx),Math.round(Y-cy-4+p*8+(dn?0:Math.sin(g.t*3+j)*2)));x.rotate(p*1.5708);x.globalAlpha=lk?.55:1-p*.45;x.drawImage(m,-m.width,-m.height,m.width*2,m.height*2);x.restore();
+  if(dn&&p>=1)tx('x',X-cx,Y-cy-14,'#ef476f',18);tx(N[j],X-cx,Y-cy+74,lk?'#ffffff59':'#fff');
+  if(j==c&&bl)tx('!',X-cx,Y-cy-44,'#ffd166',28)});
+ OBS.wh.forEach(w=>{let X=Math.round(w.x-cx),Y=Math.round(w.y-cy);x.fillStyle='#0d3a6e';x.beginPath();x.arc(X,Y,7,0,6.3);x.fill();for(let r=10;r<=30;r+=10)for(let k=0;k<5;k++){let a=g.t*(3.2-r/12)+k*1.2566+r*.35;x.fillStyle=r>20?'#9fd4f5':'#d8f1ff';x.fillRect(Math.round(X+Math.cos(a)*r),Math.round(Y+Math.sin(a)*r*.9),3,3)}});
+ OBS.rocks.forEach(r=>{let X=Math.round(r.x-cx),Y=Math.round(r.y-cy);x.globalAlpha=.35+.25*Math.sin(g.t*3+r.x);x.strokeStyle='#fff';x.lineWidth=1;x.beginPath();x.ellipse(X,Y+3,16+Math.sin(g.t*2+r.y)*2,8,0,0,6.3);x.stroke();x.globalAlpha=1;x.drawImage(RK,X-8,Y-6+Math.round(Math.sin(g.t*2+r.x)),16,10)});
+ OBS.hc.forEach((h,k)=>{if(hf[k])return;let d=Math.hypot(g.x-h.x,g.y-h.y),X=Math.round(h.x-cx),Y=Math.round(h.y-cy);if(d<110){x.globalAlpha=Math.min(1,(110-d)/40);x.drawImage(g.chest,X-9,Y-7,18,14);x.drawImage(HRT,X-6,Y-19+Math.round(Math.sin(g.t*3+k)*1.5),12,12);x.globalAlpha=1}if(Math.floor(g.t*1.5+k)%3==0){x.fillStyle='#fff';x.fillRect(X,Y-3,2,6);x.fillRect(X-2,Y-1,6,2)}});
+ g.sh.forEach(s=>{let X=Math.round(s.x-cx),Y=Math.round(s.y-cy);for(let k=1;k<5;k++){let bx=s.ax?X+Math.sin(g.t*6+k)*2:X-s.dr*k*9,by=s.ax?Y-s.dr*k*9:Y+Math.sin(g.t*6+k)*2;x.globalAlpha=.55-k*.1;x.fillStyle='#fff';x.fillRect(Math.round(bx)-2,Math.round(by),5,2)}x.globalAlpha=1;x.save();x.translate(X,Y+Math.round(Math.sin(g.t*4+s.ph)));if(s.ax)x.rotate(s.dr*1.5708);else if(s.dr<0)x.scale(-1,1);x.drawImage(SHK,-SHK.width,-SHK.height,SHK.width*2,SHK.height*2);x.restore();if(s.al)tx('!',X,Y-14,'#ff4d4d',20)});
+ g.hs.forEach(s=>{if(s.gone)return;let X=Math.round(s.x-cx),Y=Math.round(s.y-cy);x.save();x.translate(X,Y+Math.round(Math.sin(g.t*4+s.ph)));if(s.dr<0)x.scale(-1,1);x.drawImage(SHK,-SHK.width,-SHK.height,SHK.width*2,SHK.height*2);x.restore();if(s.al)tx('!',X,Y-16,'#ff4d4d',20)});
+ g.oc.forEach(s=>{let X=Math.round(s.x-cx),Y=Math.round(s.y-cy),im=OCT[Math.floor(g.t*(s.al?7:3)+s.ph)%2];
+  if(s.al){x.fillStyle='#ff4da644';x.beginPath();x.arc(X,Y,22+Math.sin(g.t*10)*2,0,6.3);x.fill()}
+  x.drawImage(im,X-im.width,Y-im.height+Math.round(Math.sin(g.t*3+s.ph)*2),im.width*2,im.height*2);if(s.al)tx('!',X,Y-30,'#ff4d4d',20)});
+ OBS.fi.forEach(f=>{let X=Math.round(f.x-cx),Y=Math.round(f.y-cy+Math.sin(g.t*5+f.x));x.save();x.translate(X,Y);if(f.vx<0)x.scale(-1,1);x.drawImage(FISH,-(FISH.width>>1),-(FISH.height>>1));x.restore()});
+ {let X=Math.round(CHP[0]-cx),Y=Math.round(CHP[1]-cy),op=done.includes(8),pu=.5+.5*Math.sin(g.t*3);
+  if(op){let gr=x.createRadialGradient(X,Y,6,X,Y,64+pu*10);gr.addColorStop(0,'#fff3b0cc');gr.addColorStop(.5,'#ffd45b55');gr.addColorStop(1,'#ffd45b00');x.fillStyle=gr;x.fillRect(X-80,Y-80,160,160);
+   x.save();x.translate(X,Y);x.rotate(g.t*.5);x.fillStyle='#ffe08a44';for(let r=0;r<8;r++){x.rotate(.7854);x.beginPath();x.moveTo(0,0);x.lineTo(70,-6);x.lineTo(70,6);x.fill()}x.restore()}
+  x.save();x.globalAlpha=op?1:.55;x.translate(X,Y+Math.round(op?Math.sin(g.t*2)*2:0));
+  x.fillStyle='#1c0a14';x.fillRect(-29,-20,58,42);                          /* viền */
+  x.fillStyle=op?'#a3203f':'#5b3a46';x.fillRect(-26,-4,52,24);               /* thân */
+  x.fillStyle=op?'#c8294f':'#6b4654';x.fillRect(-26,-17,52,14);               /* nắp */
+  x.fillRect(-22,-21,44,6);
+  x.fillStyle=op?'#ffd45b':'#8d8a96';x.fillRect(-26,-6,52,4);x.fillRect(-26,-17,4,34);x.fillRect(22,-17,4,34);x.fillRect(-2,-17,4,34);x.fillRect(-26,16,52,4); /* đai vàng */
+  x.fillStyle=op?'#fff0a8':'#a5a2ad';x.fillRect(-26,-17,52,2);
+  x.fillStyle=op?'#7df9ff':'#6c7a86';x.fillRect(-6,-4,12,12);x.fillStyle='#1c0a14';x.fillRect(-6,-4,12,2);x.fillRect(-6,6,12,2);x.fillRect(-6,-4,2,12);x.fillRect(4,-4,2,12);x.fillStyle=op?'#ffffffcc':'#00000000';x.fillRect(-3,-1,3,3); /* ổ khoá/ngọc */
+  x.fillStyle=op?'#ffd45b':'#8d8a96';for(let i=-1;i<=1;i++){x.beginPath();x.moveTo(i*14-5,-21);x.lineTo(i*14,-32+(i?3:0));x.lineTo(i*14+5,-21);x.fill()}   /* vương miện */
+  x.fillStyle=op?'#ff4d6d':'#6b5560';x.fillRect(-1,-33,3,3);x.fillRect(-15,-29,3,3);x.fillRect(13,-29,3,3);
+  x.restore();
+  if(op){for(let i=0;i<6;i++){let a=g.t*1.4+i*1.047,r=36+Math.sin(g.t*3+i)*5;if(Math.floor(g.t*3+i)%2==0){x.fillStyle='#fff';x.fillRect(Math.round(X+Math.cos(a)*r),Math.round(Y+Math.sin(a)*r*.7-4),2,2)}}
+   if(bl)tx('!',X,Y-44,'#ffd166',28)}}
+ let T=c<9?OP[c]:CHP,a=Math.atan2(T[1]-g.y,T[0]-g.x);if(Math.hypot(T[0]-g.x,T[1]-g.y)>110){let r=30+Math.sin(g.t*5)*2;x.save();x.translate(Math.round(g.x+Math.cos(a)*r-cx),Math.round(g.y+Math.sin(a)*r-cy));x.rotate(a);x.fillStyle='#ffd166';x.beginPath();x.moveTo(6,0);x.lineTo(-4,-5);x.lineTo(-4,5);x.fill();x.restore()}
+ g.fx.forEach(f=>{x.fillStyle=f.c;x.fillRect(Math.round(f.x-cx),Math.round(f.y-cy),2,2)});
+ if(!(g.inv>0&&Math.floor(g.t*14)%2)){x.save();x.translate(Math.round(g.x-cx),Math.round(g.y-cy));x.rotate(g.vx/104*.18);if(g.dir[0]<0)x.scale(-1,1);x.drawImage(g.hero,-7,-9);x.restore()}
+ {let mx=VW-100,my=6,mp=(X,Y)=>[mx+X*.075,my+Y*.075],ex=(X,Y)=>FG[Math.floor(Y/20)*64+Math.floor(X/20)];x.fillStyle='#02060f';x.fillRect(mx-2,my-2,100,64);x.drawImage(FGC,mx,my,96,60);
+  OP.forEach(([X,Y],j)=>{if(ex(X,Y)){let [a,b]=mp(X,Y);x.fillStyle=done.includes(j)?'#06d6a0':(!unl(j)&&j>c)?'#ffffff40':OC[j];x.fillRect(a-2,b-2,4,4)}});
+  if(ex(CHP[0],CHP[1])){let [a,b]=mp(CHP[0],CHP[1]);x.fillStyle='#ffd166';x.fillRect(a-2,b-2,5,4)}
+  let [pa,pb]=mp(g.x,g.y);x.fillStyle=bl?'#fff':'#f55';x.fillRect(pa-1,pb-1,3,3);x.strokeStyle='#7c3aed';x.lineWidth=1;x.strokeRect(mx-1.5,my-1.5,99,63)}
+ if(g.hint>0){x.fillStyle='#000b';x.fillRect(0,4,VW-106,30);tx('WASD lái tới đảo có dấu !',(VW-106)/2,16,'#fff');tx('Mất hết tim là thua · Rương ẩn chứa 1 tim',(VW-106)/2,29,'#ffd166')}
+ if(g.msg){x.fillStyle='#000a';x.fillRect(0,VH-30,VW,18);tx(g.msg.s,VW/2,VH-17,'#ffe08a')}}
 
 intro();
 </script></body></html>
